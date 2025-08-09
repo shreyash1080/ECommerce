@@ -8,7 +8,9 @@ function App() {
     <>
       <Navbar />
       <br />
-      <Carsousle/>
+<Carsousle id="first" />
+
+
     </>
   );
 }
