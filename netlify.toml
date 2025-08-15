@@ -1,0 +1,9 @@
+[build]
+  base = "ECOMMERCEAPP"
+  publish = "build"
+  command = "CI=false yarn build"  # Single command definition
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
