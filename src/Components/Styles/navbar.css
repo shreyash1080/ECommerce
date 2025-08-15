@@ -1,81 +1,77 @@
 body {
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-  }
-  
-  .navbar {
-    display: flex;
-    align-items: center;
-    background-color: rgb(255, 255, 255);
-    height: 66px;
-    padding: 0 20px; 
-    overflow: hidden;
-  }
-  
-  .navbar-items {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .navbar-items li {
-    display: flex;
-    align-items: center;
-    font-size: 18px;
-    font-weight: 500;
-  }
-  
-  .rightnavbar {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin-right: 20px;
-  }
-  
-  a {
-    font-size: 18px;
-    font-weight: 600;
-    text-decoration: none;
-    color: white;
-  }
-  
-  .search-item {
-    display: flex;
-    align-items: center;
-    border-radius: 8px;
-    font-size: 16px;
-    width: 460px;
-    background-color: #f1f4ff;
-    padding: 8px;
-    margin-left: 80px;
-    
-  }
-  
-  .search-item input {
-    border: none;
-    outline: none;
-    font-size: 14px;
-    width: 100%;
-    background-color: transparent;
-  }
-  
-  input:focus {
-    outline: none;
-  }
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
 
-  @media (max-width: 768px) {
-    .search-item {
-      display: none;
-    }
-  
-    /* Optional: Hide abc and Profile spans too */
-    .hide-on-mobile {
-      display: none;
-    }
+.navbar {
+  display: flex;
+  align-items: center;
+  background-color: rgb(255, 255, 255);
+  height: 66px;
+  padding: 0 20px;
+  overflow: hidden;
+  border-bottom: 1px solid #e0e0e0; /* Optional: adds a nice separator */
+}
+
+.navbar-items {
+  display: flex;
+  width: 100%; /* Ensure the list fills the navbar */
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 30px; /* Consistent spacing between all items */
+}
+
+.navbar-items li {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.navbar-items a {
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  display: flex; /* Helps align icons with text */
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-items a:hover {
+  color: #007bff;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  width: 460px;
+  background-color: #f1f4ff;
+  padding: 8px 12px;
+  margin-left: 80px;
+}
+
+.search-item input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  background-color: transparent;
+  margin-left: 8px;
+}
+
+/* This pushes the cart and everything after it to the right */
+.cart-item {
+  margin-left: auto;
+}
+
+/* --- RESPONSIVE FIX --- */
+/* On tablets and mobile phones, hide the search bar. */
+@media (max-width: 992px) {
+  .search-item,.profile-item {
+    display: none !important;
   }
-  
+}

@@ -1,0 +1,33 @@
+// src/Components/useAuthHook.ts
+import {jwtDecode} from "jwt-decode"; // CHANGED: default import
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+
+// useAuth.ts
+export const useAuth = () => {
+  const navigate = useNavigate();
+  const [userId, setUserId] = useState<number | null>(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
+    try {
+      const decoded: any = jwtDecode(token);
+      // CHANGED: support multiple claim names
+      const id = Number(decoded?.user_id ?? decoded?.userId ?? decoded?.sub ?? null);
+      if (!id) {
+        throw new Error("Invalid token payload");
+      }
+      setUserId(id);
+    } catch (error) {
+      localStorage.removeItem("token");
+      navigate("/login");
+    }
+  }, [navigate]);
+
+  return userId;
+};

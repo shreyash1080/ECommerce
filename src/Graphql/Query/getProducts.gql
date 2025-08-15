@@ -1,0 +1,15 @@
+query getProducts($userId: Int!) {
+  GetProductsAsync(userId: $userId) {
+    id
+    name
+    price
+    createdAt
+    description
+    stock
+    isAvailable
+    category
+    discount
+    supplier
+    skuID
+  }
+}

@@ -1,0 +1,3 @@
+query GetUserLogin($email: String!, $password: String!) {
+  GetUserLoginAsync(email: $email, password: $password)
+}

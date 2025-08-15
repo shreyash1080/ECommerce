@@ -1,0 +1,9 @@
+mutation AddUser($input: UserModelInput!) {
+  addUsers(userInput: $input) {
+    email
+    firstName
+    lastName
+    createdAt
+    updatedAt
+  }
+}
