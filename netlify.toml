@@ -1,7 +1,10 @@
 [build]
-  base = "ECOMMERCEAPP"
+  # The 'publish' directory is where your built files are. 
+  # For Create React App, this is correct.
   publish = "build"
-  command = "CI=false yarn build"  # Single command definition
+  
+  # The command to build your site. This is also correct.
+  command = "CI=false yarn build"
 
 [[redirects]]
   from = "/*"
