@@ -52,3 +52,14 @@
     background-color: #a8a8a8;
   }
   
+
+  /* --- RESPONSIVE FIX --- */
+@media (max-width: 992px) {
+    .carouselTitle {
+      font-size: 18px;
+    }
+    .productList {
+      padding: 0 10px;
+    }
+  }
+  
