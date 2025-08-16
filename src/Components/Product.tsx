@@ -22,7 +22,7 @@ const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price ,dis
       <div>
         <h2 className={style.productTitle}>{title.length > 16 ? title.slice(0, 16) + "..." : title}</h2>
         <h3 className={style.productPrice}>
-  {price}
+        &#8377;{price}
   {discount && (
     <span className={style.discount}> {discount}% off</span>
   )}
