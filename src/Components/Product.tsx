@@ -1,18 +1,29 @@
 import React from "react";
-import "../Components/Styles/Carsousle.css";
+import style from "./Styles/Product.module.css";
 
 interface ProductProps {
-  id: string; // unique identifier for each product 
+  id: number | null;
+  image: string; // fix: image should be string, not ReactNode
+  title: string;
+  price: string;
 }
 
-const Carsousle: React.FC<ProductProps> = ({ id }) => {
-  const carouselId = `carousel-${id}`;
-
+const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price }) => {
   return (
-    <>
-    </>
-  )
-  
+    <div className={style.productBox}>
+      <div className={style.productImage}>
+        <img
+          src={image || "/placeholder.png"} // fallback if no image
+          alt={title}
+          className={style.productImg}
+        />
+      </div>
+      <div>
+        <h2 className={style.productTitle}>{title.length > 16 ? title.slice(0, 16) + "..." : title}</h2>
+        <h3 className={style.productPrice}>{price}</h3>
+      </div>
+    </div>
+  );
 };
 
-export default Carsousle;
+export default CarsousleProduct;

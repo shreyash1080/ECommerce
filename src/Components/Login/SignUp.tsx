@@ -4,7 +4,7 @@ import * as Yup from "yup";
 import styles from "../../CSS/Login.module.css";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useAddUserMutation } from "../../generated/addUserMutation.generated";
+import { useAddUserMutation } from "../../Graphql/Generated/addUserMutation.generated";
 import { useNavigate } from "react-router-dom";
 
 

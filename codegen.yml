@@ -1,39 +1,19 @@
 schema: "http://localhost:8080/graphql"
-#schema: "https://myappazuretest-dvcsh4cyggfhafag.centralindia-01.azurewebsites.net/graphql/"
 
 generates:
-  # This part is correct and generates the base TypeScript types.
-  src/generated/graphql.ts:
+  # Base shared GraphQL types
+  src/Graphql/Generated/graphql.ts:
     plugins:
       - typescript
 
-  # This new block handles all your QUERY files.
-  src/generated/Query/: # The output directory for all generated query files.
+  # All .gql files in Query & Mutation go into Graphql/Generated folder
+  src/Graphql/Generated/:
     preset: near-operation-file
-    # This points to where your query definitions are.
-    documents: "src/Graphql/Query/**/*.gql"
+    documents: "src/Graphql/{Query,Mutation}/**/*.gql"
     presetConfig:
-      # This is the key fix: it tells the generator where to place the files.
-      baseOutputDir: src/generated/Query
-      # This path is now relative to the new output directory.
-      baseTypesPath: ../graphql
-      extension: .generated.ts
-    plugins:
-      - typescript-operations
-      - typescript-react-apollo
-    config:
-      withHooks: true
-
-  # This new block handles all your MUTATION files.
-  src/generated/Mutation/: # The output directory for all generated mutation files.
-    preset: near-operation-file
-    # This points to where your mutation definitions are.
-    documents: "src/Graphql/Mutation/**/*.gql"
-    presetConfig:
-      # This is the key fix for mutations.
-      baseOutputDir: src/generated/Mutation
-      # This path is also relative to the new output directory.
-      baseTypesPath: ../graphql
+      # Force all generated files into one folder
+      baseOutputDir: src/Graphql/Generated
+      baseTypesPath: ./graphql
       extension: .generated.ts
     plugins:
       - typescript-operations

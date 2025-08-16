@@ -1,0 +1,54 @@
+/* This is the main container for the entire carousel section. */
+.productCarousel {
+    width: 100%;
+    background-color: #ffffff; /* Use a neutral background */
+    padding: 20px 10px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+  }
+  
+  .carouselTitle {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-align: left;
+    margin: 0 0 15px 10px; /* Adjusted margins */
+  }
+  
+  /* This is the container for the horizontally scrolling products. */
+  .productList {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch; /* Align items to have the same height */
+    overflow-x: auto;  /* Enable horizontal scrolling */
+    overflow-y: hidden;
+    padding-bottom: 15px; /* Add space for the scrollbar */
+    gap: 16px; /* This creates space between each product */
+  }
+  
+  /* This is the key fix: Target the direct children of the productList */
+  .productList > * {
+    flex-shrink: 0; /* Prevents items from shrinking */
+    width: 200px;   /* Ensures all items have the same width */
+  }
+  
+  
+  /* Optional: Style the scrollbar for a cleaner look */
+  .productList::-webkit-scrollbar {
+    height: 8px;
+  }
+  
+  .productList::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+  }
+  
+  .productList::-webkit-scrollbar-thumb {
+    background-color: #cccccc;
+    border-radius: 10px;
+  }
+  
+  .productList::-webkit-scrollbar-thumb:hover {
+    background-color: #a8a8a8;
+  }
+  

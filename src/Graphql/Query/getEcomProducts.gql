@@ -1,0 +1,20 @@
+query GetEcomProducts($category: String!, $limit: Int!) {
+  GetEcomProductsAsync(category: $category, limit: $limit) {
+   success
+   message
+   data{
+    id
+    discount
+    name
+    price
+    description
+    isAvailable
+    category
+    productImages
+    {
+      id
+      imageData
+    }
+   }
+  }
+}

@@ -63,6 +63,22 @@ export enum ApplyPolicy {
   Validation = 'VALIDATION'
 }
 
+export type EcomProductModel = {
+  __typename?: 'EcomProductModel';
+  category?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  discount?: Maybe<Scalars['Decimal']['output']>;
+  id?: Maybe<Scalars['Int']['output']>;
+  isAvailable: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  price: Scalars['Decimal']['output'];
+  productImages?: Maybe<Array<ProductImageModel>>;
+  skuID: Scalars['String']['output'];
+  stock: Scalars['Int']['output'];
+  supplier: Scalars['String']['output'];
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   addProduct: ServiceResponseOfProductModel;
@@ -128,6 +144,14 @@ export type ProductImage = {
   productId?: Maybe<Scalars['Int']['output']>;
 };
 
+export type ProductImageModel = {
+  __typename?: 'ProductImageModel';
+  id?: Maybe<Scalars['Int']['output']>;
+  imageData?: Maybe<Array<Scalars['Byte']['output']>>;
+  mimeType?: Maybe<Scalars['String']['output']>;
+  productId?: Maybe<Scalars['Int']['output']>;
+};
+
 export type ProductModel = {
   __typename?: 'ProductModel';
   category?: Maybe<Scalars['String']['output']>;
@@ -155,8 +179,15 @@ export type QlResponseUserModel = {
 
 export type Query = {
   __typename?: 'Query';
+  GetEcomProductsAsync: ServiceResponseOfListOfEcomProductModel;
   GetProductsAsync: Array<ProductModel>;
   GetUserLoginAsync: Scalars['String']['output'];
+};
+
+
+export type QueryGetEcomProductsAsyncArgs = {
+  category: Scalars['String']['input'];
+  limit: Scalars['Int']['input'];
 };
 
 
@@ -168,6 +199,13 @@ export type QueryGetProductsAsyncArgs = {
 export type QueryGetUserLoginAsyncArgs = {
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
+};
+
+export type ServiceResponseOfListOfEcomProductModel = {
+  __typename?: 'ServiceResponseOfListOfEcomProductModel';
+  data?: Maybe<Array<Maybe<EcomProductModel>>>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
 };
 
 export type ServiceResponseOfProductImage = {
