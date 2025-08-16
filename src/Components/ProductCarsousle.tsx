@@ -50,6 +50,7 @@ const ProductCarsousle: React.FC<ProductCarsousleProps> = ({ id, title }) => {
                 }
                 title={product.name || ""}
                 price={`$${product.price?.toFixed(2) || "0.00"}`}
+                discount={product.discount ? product.discount : null} // Ensure discount is a number or null
               />
             )
           );

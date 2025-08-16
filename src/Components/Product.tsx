@@ -6,9 +6,10 @@ interface ProductProps {
   image: string; // fix: image should be string, not ReactNode
   title: string;
   price: string;
+  discount : number | null; // fix: discount should be number or null
 }
 
-const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price }) => {
+const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price ,discount}) => {
   return (
     <div className={style.productBox}>
       <div className={style.productImage}>
@@ -20,7 +21,12 @@ const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price }) =
       </div>
       <div>
         <h2 className={style.productTitle}>{title.length > 16 ? title.slice(0, 16) + "..." : title}</h2>
-        <h3 className={style.productPrice}>{price}</h3>
+        <h3 className={style.productPrice}>
+  {price}
+  {discount && (
+    <span className={style.discount}> {discount}% off</span>
+  )}
+</h3>
       </div>
     </div>
   );
