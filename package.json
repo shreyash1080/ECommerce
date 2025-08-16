@@ -19,7 +19,7 @@
     "bootstrap": "5.3.5",
     "change-case-all": "^2.1.0",
     "formik": "^2.4.6",
-    "graphql": "^16.10.0",
+    "graphql": "^16.11.0",
     "jwt-decode": "^4.0.0",
     "launchdarkly-react-client-sdk": "^3.6.1",
     "react": "^19.1.0",
@@ -58,11 +58,11 @@
     ]
   },
   "devDependencies": {
-    "@graphql-codegen/cli": "^5.0.5",
+    "@graphql-codegen/cli": "^5.0.7",
     "@graphql-codegen/near-operation-file-preset": "^3.0.0",
     "@graphql-codegen/typescript": "^4.1.6",
-    "@graphql-codegen/typescript-operations": "^4.6.0",
-    "@graphql-codegen/typescript-react-apollo": "^4.3.2",
+    "@graphql-codegen/typescript-operations": "^4.6.1",
+    "@graphql-codegen/typescript-react-apollo": "^4.3.3",
     "@types/apollo-upload-client": "^18.0.0",
     "change-case": "^5.4.4"
   }
