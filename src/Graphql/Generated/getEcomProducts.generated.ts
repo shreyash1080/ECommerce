@@ -4,16 +4,16 @@ import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
 export type GetEcomProductsQueryVariables = Types.Exact<{
-  category: Types.Scalars['String']['input'];
+  category: Array<Types.Scalars['String']['input']> | Types.Scalars['String']['input'];
   limit: Types.Scalars['Int']['input'];
 }>;
 
 
-export type GetEcomProductsQuery = { __typename?: 'Query', GetEcomProductsAsync: { __typename?: 'ServiceResponseOfListOfEcomProductModel', success: boolean, message: string, data?: Array<{ __typename?: 'EcomProductModel', id?: number | null, discount?: any | null, name: string, price: any, description?: string | null, isAvailable: boolean, category?: string | null, productImages?: Array<{ __typename?: 'ProductImageModel', id?: number | null, imageData?: Array<any> | null }> | null } | null> | null } };
+export type GetEcomProductsQuery = { __typename?: 'Query', GetEcomProductsAsync: { __typename?: 'ServiceResponseOfListOfEcomProductModel', success: boolean, message: string, data?: Array<{ __typename?: 'EcomProductModel', id?: number | null, discount?: any | null, name: string, price: any, description?: string | null, isAvailable: boolean, category?: string | null, productImages?: Array<{ __typename?: 'GetProductImageModel', id?: number | null, imageData?: string | null, mimeType?: string | null }> | null } | null> | null } };
 
 
 export const GetEcomProductsDocument = gql`
-    query GetEcomProducts($category: String!, $limit: Int!) {
+    query GetEcomProducts($category: [String!]!, $limit: Int!) {
   GetEcomProductsAsync(category: $category, limit: $limit) {
     success
     message
@@ -28,6 +28,7 @@ export const GetEcomProductsDocument = gql`
       productImages {
         id
         imageData
+        mimeType
       }
     }
   }

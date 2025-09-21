@@ -73,10 +73,18 @@ export type EcomProductModel = {
   isAvailable: Scalars['Boolean']['output'];
   name: Scalars['String']['output'];
   price: Scalars['Decimal']['output'];
-  productImages?: Maybe<Array<ProductImageModel>>;
+  productImages?: Maybe<Array<GetProductImageModel>>;
   skuID: Scalars['String']['output'];
   stock: Scalars['Int']['output'];
   supplier: Scalars['String']['output'];
+};
+
+export type GetProductImageModel = {
+  __typename?: 'GetProductImageModel';
+  id?: Maybe<Scalars['Int']['output']>;
+  imageData?: Maybe<Scalars['String']['output']>;
+  mimeType?: Maybe<Scalars['String']['output']>;
+  productId?: Maybe<Scalars['Int']['output']>;
 };
 
 export type Mutation = {
@@ -144,14 +152,6 @@ export type ProductImage = {
   productId?: Maybe<Scalars['Int']['output']>;
 };
 
-export type ProductImageModel = {
-  __typename?: 'ProductImageModel';
-  id?: Maybe<Scalars['Int']['output']>;
-  imageData?: Maybe<Array<Scalars['Byte']['output']>>;
-  mimeType?: Maybe<Scalars['String']['output']>;
-  productId?: Maybe<Scalars['Int']['output']>;
-};
-
 export type ProductModel = {
   __typename?: 'ProductModel';
   category?: Maybe<Scalars['String']['output']>;
@@ -186,7 +186,7 @@ export type Query = {
 
 
 export type QueryGetEcomProductsAsyncArgs = {
-  category: Scalars['String']['input'];
+  category: Array<Scalars['String']['input']>;
   limit: Scalars['Int']['input'];
 };
 

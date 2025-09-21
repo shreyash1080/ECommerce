@@ -22,6 +22,7 @@
     "graphql": "^16.11.0",
     "jwt-decode": "^4.0.0",
     "launchdarkly-react-client-sdk": "^3.6.1",
+    "papaparse": "^5.5.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-router-dom": "^7.5.0",
@@ -64,6 +65,7 @@
     "@graphql-codegen/typescript-operations": "^4.6.1",
     "@graphql-codegen/typescript-react-apollo": "^4.3.3",
     "@types/apollo-upload-client": "^18.0.0",
+    "@types/papaparse": "^5.3.16",
     "change-case": "^5.4.4"
   }
 }

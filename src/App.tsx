@@ -13,6 +13,7 @@ import SignIn from './Components/Login/SignIn';
 import ProtectedRoutes from './ProtectedRoutes';
 import { useEffect, useState } from 'react';
 import { Dashboard } from './Dashboard';
+import ProductDetailPage from './Product';
 function App() {
   return (
     <ApolloProvider client={apolloClient}>
@@ -66,6 +67,7 @@ function RouteWithNavBar() {
       <Routes>
         <Route element={<ProtectedRoutes />}>
           <Route path='/' element={ <Dashboard />} />
+          <Route path='/product' element={<ProductDetailPage />} />
         </Route>
       </Routes>
     </>
