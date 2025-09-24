@@ -38,6 +38,7 @@ const ProductCarsousle: React.FC<ProductCarsousleProps> = ({ id, title,categorie
           const imageData = hasImage ?product?.productImages && product.productImages[0]?.imageData : null;
           //When prodct diapl page is created pass od display on prodcut special to that product page
           const handleOnProductClick = (category: string): void => {
+            if(displayStyle !== "Products")
             navigate(`/product/${category}`)
          };
 console.log("Product in carousel:", product);
