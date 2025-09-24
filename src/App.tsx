@@ -67,7 +67,7 @@ function RouteWithNavBar() {
       <Routes>
         <Route element={<ProtectedRoutes />}>
           <Route path='/' element={ <Dashboard />} />
-          <Route path='/product' element={<ProductDetailPage />} />
+          <Route path='/product/:category' element={<ProductDetailPage />} />
         </Route>
       </Routes>
     </>
