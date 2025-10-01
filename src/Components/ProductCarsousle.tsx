@@ -37,9 +37,14 @@ const ProductCarsousle: React.FC<ProductCarsousleProps> = ({ id, title,categorie
           const hasImage = product?.productImages && product.productImages?.length > 0;
           const imageData = hasImage ?product?.productImages && product.productImages[0]?.imageData : null;
           //When prodct diapl page is created pass od display on prodcut special to that product page
-          const handleOnProductClick = (category: string): void => {
+          const handleOnProductClick = (category: string,productId:number): void => {
             if(displayStyle !== "Products")
+           {
             navigate(`/product/${category}`)
+           }
+           else{
+            navigate(`/viewProduct/${productId}`)
+           }
          };
 console.log("Product in carousel:", product);
           return (
@@ -56,7 +61,8 @@ console.log("Product in carousel:", product);
                 title={product.name || ""}
                 price={`${product.price?.toFixed(2) || "0.00"}`}
                 discount={product.discount ? product.discount : null}
-                onClick={() => handleOnProductClick(product.category || "")} // 
+                onClick={() => handleOnProductClick(product.category || "",product.id || 0)} 
+                displayStyle={displayStyle}
               />
             )
           );

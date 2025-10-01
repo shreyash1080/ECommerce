@@ -1,0 +1,23 @@
+query GetEcomProductByIdAsync($productId:Int!)
+  {
+    GetEcomProductByIdAsync(productId: $productId)
+    {
+        success
+        message
+        data {
+            id
+            name
+            description
+            price
+            discount
+            category
+            supplier
+            createdAt
+            productImages {
+                    id
+                    imageData
+                    mimeType
+            }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+import style from '../../CSS/Cart.module.css'
+import CartItem from './CartItem';
+import type { RootState } from "../../ReduxStore/store";
+import { useSelector } from "react-redux";
+
+function ViewCart() {
+  const cartItems = useSelector((state: RootState) => state.persistedCartReducer.cartReducer.items);
+  const totalAmount = cartItems.reduce((total, item) => total + (item?.price || 0  - (item?.price || 0 * (item.discount || 0) / 100)) * item.quantity, 0);
+  const totalDiscount = cartItems.reduce((total, item) => total + ((item?.price || 0) * (item.discount || 0) / 100) * item.quantity, 0);
+  return (
+    <div className={style.cartContainer}>
+       <div>
+       <div className={style.address}>
+         <p>Deliver to:</p>
+        </div>
+        <div className={style.cartItems}>
+
+        <div>
+            {
+              cartItems && cartItems.length > 0 ? (
+                cartItems.map((item) => (
+                  <CartItem key={item.id} cartItems={item} />
+                ))
+                ) : <div>Cart is Empty</div>
+            }
+        </div>
+        </div>
+       </div>
+
+    <div>
+    <div id={style.billingDetails}>
+          <h2>PRICE DETAILES</h2>
+          <table>
+            <tbody>
+              <tr>
+                <td className={style.priceDetailsItem}>Price ({cartItems.length} items)</td>
+                <td className={style.priceDetailsPrice}>&#8377;{totalAmount}</td>
+              </tr>
+
+              <tr>
+                <td className={style.priceDetailsItem}>Discount</td>
+                <td className={style.priceDetailsPrice}>-&#8377;{Math.round(totalDiscount)}</td>
+              </tr>
+          
+              <tr>
+                <td className={style.priceDetailsItem}>Buy more & save more</td>
+                <td className={style.priceDetailsPrice}>-&#8377;{Math.round(totalDiscount)}</td>
+              </tr>
+
+              <tr>
+                <td className={style.priceDetailsItem}>Coupons for you</td>
+                <td className={style.priceDetailsPrice}>-&#8377;{Math.round(totalDiscount)}</td>
+              </tr>
+             
+              <tr>
+                <td className={style.priceDetailsItem}>Platform Fee</td>
+                <td className={style.priceDetailsPrice}>-&#8377;{Math.round(totalDiscount)}</td>
+              </tr>
+              <tr>
+                <td className={style.totalAmountText}>Total Amount:</td>
+                <td className={style.totalAmount}>-&#8377;{Math.round(totalDiscount)}</td>
+              </tr>
+            
+            
+            
+            </tbody>
+          </table>
+          <span className={style.finalSaving}>You will save &#8377;{Math.round(totalAmount-totalDiscount)} on this order</span>
+        </div>
+    </div>
+
+    </div>
+  );
+}
+
+export default ViewCart;

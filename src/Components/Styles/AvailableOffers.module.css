@@ -1,0 +1,11 @@
+.offersContainer{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+}
+.offersContainer > h4{
+    font-weight: 600;
+}

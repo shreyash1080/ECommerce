@@ -1,3 +1,8 @@
+/* white-space: nowrap; — Prevents the text from wrapping to a new line.
+
+overflow: hidden; — Hides the text that goes beyond the element's boundary.
+
+text-overflow: ellipsis; — Adds the "..." to show that the text has been cut off. */
 .CartMain {
     width: 240px;
     border: 1px solid #e0e0e0;
@@ -20,12 +25,13 @@
   .CartImage {
     width: 100%;
     height: 200px;
-    background: #f9f9f9;
+    background: #ffffff;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
     position: relative;
+    flex-direction: row;
   }
   
   .CartImage > img {
@@ -80,23 +86,28 @@
     font-size: 16px;
     font-weight: 600;
     color: #212121;
-    margin: 0 0 6px 0;
+    margin: 10px 0 6px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   
   .CartDetails > p {
     font-size: 12px;
     color: #555;
-    margin: 0 0 10px 0;
-    height: 32px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+    margin-bottom: 2px;
+    overflow: hidden; 
   
+    /* --- Properties for a 2-line limit --- */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2; /* The number of lines to show */
+  }
   .CartPrice {
     display: flex;
     align-items: center;
     gap: 8px;
-    
+    padding: 0;
   }
   
   .CartPrice > h2 {

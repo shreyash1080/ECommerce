@@ -22,8 +22,9 @@ export const Dashboard = () => {
              categories: row.categories.split(','),
              // Convert the 'limit' string into a number
              limit: parseInt(row.limit, 10),
-             display_style: row.display_style || 'products' 
+             display_style: row.display_style || 'Products' 
            }));
+           console.log("Formatted Data from Google Sheet:", formattedData);
            
            setCarouselConfigurations(formattedData);
            setLoading(false);

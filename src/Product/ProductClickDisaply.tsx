@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import  style  from "../CSS/ProductClickDisplay.module.css";
+import { useNavigate } from "react-router-dom";
 
 interface ProductClickDisplayProps {
     id ?: string;
@@ -32,8 +33,18 @@ const ProductClickDisplay: React.FC<ProductClickDisplayProps> = (
             setPriceText(0);
         }
     }, [discount]);
+    function handleOnProductClick(productId: string | undefined): void {
+        // if (productId) {
+        //     navigate(`/viewProduct/${productId}`); // Navigate relative to the current path
+        //   }
+        if (productId) {
+            // This will open /viewProduct/some-id in a new tab
+            window.open(`/viewProduct/${productId}`, '_blank');
+          }
+    }
+
   return (
-    <div className={style.CartMain}>
+    <div className={style.CartMain} onClick={() => handleOnProductClick(id)}>
     <div className={style.CartImage}>
      <img src={image} alt={name}/>
     </div>
@@ -41,11 +52,13 @@ const ProductClickDisplay: React.FC<ProductClickDisplayProps> = (
         <h3>{name}</h3>
         <p>{description}</p>
        <div className={style.CartPrice}> 
-        <h2>₹{priceText}</h2>
+        <h2>₹{Math.round(priceText)}</h2>
         <span className={style.originalPrice}>₹{price}</span>    
         <span className={style.CartDiscount}>{discountText}% off</span>
        </div>
-       <span className={style.OfferSentence}>Hot Deal</span>{/*Add from BE Calculate sentece*/}
+       {discountText > 50 && (
+        <span className={style.OfferSentence}>Hot Deal</span>
+      )}
     </div>
    </div>
   );

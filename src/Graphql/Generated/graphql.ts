@@ -63,6 +63,30 @@ export enum ApplyPolicy {
   Validation = 'VALIDATION'
 }
 
+export type AvailableOffersModel = {
+  __typename?: 'AvailableOffersModel';
+  cardName?: Maybe<Scalars['String']['output']>;
+  categoryId?: Maybe<Scalars['Int']['output']>;
+  categoryName?: Maybe<Scalars['String']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  endDate?: Maybe<Scalars['DateTime']['output']>;
+  isCardOffer: Scalars['Boolean']['output'];
+  isCommon: Scalars['Boolean']['output'];
+  isForCategory: Scalars['Boolean']['output'];
+  isForProduct: Scalars['Boolean']['output'];
+  isForSupplier: Scalars['Boolean']['output'];
+  maxDiscountAmount?: Maybe<Scalars['Decimal']['output']>;
+  minPurchaseAmount?: Maybe<Scalars['Decimal']['output']>;
+  offerCode?: Maybe<Scalars['String']['output']>;
+  offerId: Scalars['Int']['output'];
+  offerName: Scalars['String']['output'];
+  offerPercentage: Scalars['Decimal']['output'];
+  productId?: Maybe<Scalars['Int']['output']>;
+  startDate: Scalars['DateTime']['output'];
+  supplierId?: Maybe<Scalars['Int']['output']>;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
 export type EcomProductModel = {
   __typename?: 'EcomProductModel';
   category?: Maybe<Scalars['String']['output']>;
@@ -179,9 +203,21 @@ export type QlResponseUserModel = {
 
 export type Query = {
   __typename?: 'Query';
+  GetAvailableOffers: ServiceResponseOfListOfAvailableOffersModel;
+  GetEcomProductByIdAsync: ServiceResponseOfEcomProductModel;
   GetEcomProductsAsync: ServiceResponseOfListOfEcomProductModel;
   GetProductsAsync: Array<ProductModel>;
   GetUserLoginAsync: Scalars['String']['output'];
+};
+
+
+export type QueryGetAvailableOffersArgs = {
+  productId: Scalars['Int']['input'];
+};
+
+
+export type QueryGetEcomProductByIdAsyncArgs = {
+  productId: Scalars['Int']['input'];
 };
 
 
@@ -199,6 +235,20 @@ export type QueryGetProductsAsyncArgs = {
 export type QueryGetUserLoginAsyncArgs = {
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
+};
+
+export type ServiceResponseOfEcomProductModel = {
+  __typename?: 'ServiceResponseOfEcomProductModel';
+  data?: Maybe<EcomProductModel>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfListOfAvailableOffersModel = {
+  __typename?: 'ServiceResponseOfListOfAvailableOffersModel';
+  data?: Maybe<Array<Maybe<AvailableOffersModel>>>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
 };
 
 export type ServiceResponseOfListOfEcomProductModel = {

@@ -14,6 +14,9 @@ import ProtectedRoutes from './ProtectedRoutes';
 import { useEffect, useState } from 'react';
 import { Dashboard } from './Dashboard';
 import ProductDetailPage from './Product';
+import ViewProduct from './Product/ViewProduct';
+import ViewCart from './Product/Cart';
+import { persistor } from './ReduxStore/store';
 function App() {
   return (
     <ApolloProvider client={apolloClient}>
@@ -38,6 +41,8 @@ function AuthWrapper() {
     const token = localStorage.getItem("token");
     if (!token && !['/login', '/signup'].includes(location.pathname)) {
       window.location.href = '/login';
+       // 1. Clear persisted state
+       persistor.purge();
     } else {
       setAuthChecked(true);
     }
@@ -68,6 +73,8 @@ function RouteWithNavBar() {
         <Route element={<ProtectedRoutes />}>
           <Route path='/' element={ <Dashboard />} />
           <Route path='/product/:category' element={<ProductDetailPage />} />
+          <Route path='/viewProduct/:productId' element={<ViewProduct />} />
+          <Route path='/Cart' element={<ViewCart />} />
         </Route>
       </Routes>
     </>

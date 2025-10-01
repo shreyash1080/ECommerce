@@ -1,0 +1,76 @@
+.cartContainer{
+    display: grid;
+    grid-template-columns: 8fr 4fr;
+    height: 100vh;
+    width: 100%;
+    padding: 20px;
+}
+.cartItems{
+    border-radius: 10px;
+    background-color: rgb(255, 255, 255);
+
+    overflow-y: auto;
+    scroll-behavior: auto;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+#billingDetails{
+    border-radius: 10px;
+    margin-left: 30px;
+}
+.address{
+    margin-bottom: 10px;
+    background-color: rgb(255, 255, 255);
+    padding: 15px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+.address>p{
+ font-size: 20;
+    font-weight: 600;
+}
+#billingDetails{
+    background-color: rgb(255, 255, 255);
+    height: 520px;
+}
+
+#billingDetails > h2{
+    margin-left: 5px;
+    color: #8a8b8b;
+    font-size: 25px;
+    font-weight: 700;
+    padding: 10px 0;
+    border-bottom: 1px solid rgb(221, 216, 216);
+}
+table{
+    width: 100%;    
+}
+td
+{
+  padding: 25px;
+    font-size: 20px;
+    padding-top: 0;
+    padding-bottom: 10;
+}
+.priceDetailsItem{
+    text-align: left;
+}
+
+.priceDetailsPrice
+{
+    text-align: right;
+    color:  #388e3c;
+}
+
+.totalAmount, .totalAmountText{
+    border-top: #8a8b8b 1px solid;
+    font-weight: 600;
+    font-size: 22;
+    padding-top: 5px;
+}
+.finalSaving{
+    font-weight: 700;
+    font-size: 22;
+    color: #338437;
+    margin-left: 10px;
+
+}
