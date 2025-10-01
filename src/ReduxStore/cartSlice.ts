@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { toast } from "react-toastify";
 // 👜 Store = backpack
 // 🗂️ Slice = pocket in backpack (e.g., cart pocket)
 interface CartItem {
@@ -46,6 +47,13 @@ const cartSlice = createSlice({
         }
       }
     },
+    removeItemFormCart: (state, action: PayloadAction<string>) => {
+         const item = state.items.find(i => i.id === action.payload);
+         if(item)
+         {
+          state.items = state.items.filter(i => i.id !== action.payload);
+         }
+    },
     
     clearCart: (state) => {
       state.items = [];
@@ -53,7 +61,7 @@ const cartSlice = createSlice({
   },
 });
 
-export const { addToCart, decreaseQuantity, clearCart } = cartSlice.actions;
+export const { addToCart, decreaseQuantity, clearCart,removeItemFormCart } = cartSlice.actions;
 export default cartSlice.reducer;
 
 // initialState → cart starts empty.

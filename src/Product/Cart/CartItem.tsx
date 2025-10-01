@@ -1,21 +1,37 @@
-import style from '../../CSS/cartItem.module.css'
-import { addToCart, decreaseQuantity } from '../../ReduxStore/cartSlice';
+import style from "../../CSS/cartItem.module.css";
+import {
+  addToCart,
+  decreaseQuantity,
+  removeItemFormCart,
+} from "../../ReduxStore/cartSlice";
 import { useDispatch } from "react-redux";
 import type { AppDispatch } from "../../ReduxStore/store";
 
 function CartItem({ cartItems }: any) {
   const dispatch = useDispatch<AppDispatch>();
-  const discountedPrice = cartItems?.price - (cartItems?.price * (cartItems?.discount || 0) / 100);
+  const discountedPrice =
+    cartItems?.price - (cartItems?.price * (cartItems?.discount || 0)) / 100;
 
   return (
     <div className={style.cartItemContainer}>
       <div className={style.productLeft}>
-        <img src={cartItems.image} alt={cartItems.name} width={120} height={120} />
+        <img
+          src={cartItems.image}
+          alt={cartItems.name}
+          width={120}
+          height={120}
+        />
         <div>
           <div className={style.quantityControl}>
-            <button onClick={() => dispatch(decreaseQuantity(cartItems.id))}>-</button>
+            <button onClick={() => dispatch(decreaseQuantity(cartItems.id))}>
+              -
+            </button>
             <span>{cartItems.quantity}</span>
-            <button onClick={() => dispatch(addToCart({ ...cartItems, quantity: 1 }))}>+</button>
+            <button
+              onClick={() => dispatch(addToCart({ ...cartItems, quantity: 1 }))}
+            >
+              +
+            </button>
           </div>
         </div>
       </div>
@@ -28,6 +44,12 @@ function CartItem({ cartItems }: any) {
             <h2>₹{Math.round(discountedPrice)}</h2>
             <h3 className={style.originalPrice}>₹{cartItems.price}</h3>
             <span className={style.discount}>{cartItems.discount}% off</span>
+            <button
+              className={style.deleteButton}
+              onClick={() => dispatch(removeItemFormCart(cartItems.id))}
+            >
+              Delete
+            </button>
           </div>
         </div>
       </div>

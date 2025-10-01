@@ -8,11 +8,14 @@
 .cartItems{
     border-radius: 10px;
     background-color: rgb(255, 255, 255);
-
-    overflow-y: auto;
-    scroll-behavior: auto;
+    overflow-y: scroll;
     box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+    max-height: 520px;
 }
+.cartItems::-webkit-scrollbar {
+    width: 2px; 
+}
+  
 #billingDetails{
     border-radius: 10px;
     margin-left: 30px;
