@@ -1,5 +1,6 @@
 import React from "react";
 import style from "./Styles/Product.module.css";
+import { roundToNearest10 } from "../Utils/priceUtils";
 
 interface ProductProps {
   id: number | null;
@@ -37,8 +38,8 @@ const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price ,dis
 :
 <div>
 <div className="category-card">
-        <p className="category-name">{category}</p>
-        <p className="category-tagline">Up to 80% off</p>
+ <p className="category-name">{category}</p>
+        <p className="category-tagline">Up to {roundToNearest10(discount ?? 0)}% off</p>
     </div>
 </div>
 }

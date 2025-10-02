@@ -1,0 +1,144 @@
+.viewProduct {
+    display: grid;
+    grid-template-columns:110px 500px 1fr; /* left fixed, right expands */
+    height: 100vh;
+    margin-top: 20px;
+  }
+  .viewImagesThumnail{
+    display: flex;
+    margin-left: 10px;
+    margin-right: 5px;
+    flex-direction: column;
+    gap: 10px; 
+    height: 500px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    scrollbar-width: thin;     
+          
+  }
+  .viewImagesColumns{
+    display: flex;
+    flex-direction: column;
+    gap: 10px; 
+  }
+  .viewImagesColumns > img {
+    background-color: rgb(252, 252, 252);
+    width: 100px;
+    height: 100px;
+    object-fit: fill;
+    border: 2px solid rgb(221, 221, 221);
+    padding: 2px; 
+  }
+  
+  .viewImagesColumns > img:hover {
+    cursor: pointer;
+    border: 2px solid rgb(63, 62, 145);
+  }
+  
+  .viewProductLeft {
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+    margin-right: 20px;
+  }
+  .viewProductRight{
+    background-color: #ffffff;
+  }
+  .viewProductImage {
+    flex: 1; /* image area grows as much as possible */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    max-height: 400px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background-color: rgb(255, 255, 255);
+  }
+  
+  .viewProductImage > img {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  
+  .addButton {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px; /* pushes it to the bottom */
+    padding-top: 15px;
+  }
+  
+.viewProductRightDetails {
+  background-color: rgb(255, 255, 255);
+  padding: 0 10px 20px 10px;
+  display: flex;              
+  flex-direction: column;    
+  align-items: flex-start;    
+  justify-content: flex-start;
+  padding: 20px;
+}
+.viewProductRightDetails> h1{
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.viewProductRightDetails> h3{
+  font-size: 22px;
+}
+.addButton{
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;  
+  padding: 10px;         
+}
+
+.addToCartProductButton,.buyNowProductButton
+{
+  border: none;
+  padding: 20px;
+  width: 210px;
+  background-color: rgb(214, 209, 43);
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 10px;
+}
+.buyNowProductButton{
+background-color: rgb(219, 172, 42);
+}
+
+.specialPrice{
+  font-weight: 600;
+  font-size: 24px;
+  color: #398e56;
+}
+.priceDetails > h2{
+  margin: 0;
+  padding: 0;
+  font-size: 40px;
+  font-weight: 700;
+}
+.originalPrice {
+  font-size: 26px;
+  font-weight: 500;
+  text-decoration: line-through;
+  padding: 0;
+  margin: 0;
+}
+.viewProductRightPrice{
+  margin-left: 20px;
+}
+.discount{
+  color: #388e3c;
+  font-size: 18px;
+  font-weight: 600;
+}
+.priceDetails{
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin: 10px 0;
+}
