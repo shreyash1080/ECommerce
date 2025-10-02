@@ -207,6 +207,7 @@ export type Query = {
   GetEcomProductByIdAsync: ServiceResponseOfEcomProductModel;
   GetEcomProductsAsync: ServiceResponseOfListOfEcomProductModel;
   GetProductsAsync: Array<ProductModel>;
+  GetSearchProductAsync: ServiceResponseOfListOfSearchProductModel;
   GetUserLoginAsync: Scalars['String']['output'];
 };
 
@@ -232,9 +233,23 @@ export type QueryGetProductsAsyncArgs = {
 };
 
 
+export type QueryGetSearchProductAsyncArgs = {
+  searchTerm: Scalars['String']['input'];
+};
+
+
 export type QueryGetUserLoginAsyncArgs = {
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
+};
+
+export type SearchProductModel = {
+  __typename?: 'SearchProductModel';
+  category: Scalars['String']['output'];
+  description: Scalars['String']['output'];
+  id: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  rank: Scalars['Int']['output'];
 };
 
 export type ServiceResponseOfEcomProductModel = {
@@ -254,6 +269,13 @@ export type ServiceResponseOfListOfAvailableOffersModel = {
 export type ServiceResponseOfListOfEcomProductModel = {
   __typename?: 'ServiceResponseOfListOfEcomProductModel';
   data?: Maybe<Array<Maybe<EcomProductModel>>>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfListOfSearchProductModel = {
+  __typename?: 'ServiceResponseOfListOfSearchProductModel';
+  data?: Maybe<Array<Maybe<SearchProductModel>>>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };
