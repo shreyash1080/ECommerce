@@ -1,0 +1,16 @@
+query GetSearchResult($searchTerm:String!)
+{
+  GetSearchProductAsync(searchTerm: $searchTerm)
+  {
+    success
+    message
+    data
+    {
+      id
+      name
+      description
+      category
+      rank
+    }
+  }
+}

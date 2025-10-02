@@ -10,7 +10,6 @@ body {
   background-color: rgb(255, 255, 255);
   height: 66px;
   padding: 0 20px;
-  overflow: hidden;
   border-bottom: 1px solid #e0e0e0; /* Optional: adds a nice separator */
 }
 
@@ -44,25 +43,6 @@ body {
   color: #007bff;
 }
 
-.search-item {
-  display: flex;
-  align-items: center;
-  border-radius: 8px;
-  width: 460px;
-  background-color: #f1f4ff;
-  padding: 8px 12px;
-  margin-left: 80px;
-}
-
-.search-item input {
-  border: none;
-  outline: none;
-  font-size: 14px;
-  width: 100%;
-  background-color: transparent;
-  margin-left: 8px;
-}
-
 
 .cart-item {
   margin-left: auto;
@@ -85,6 +65,56 @@ body {
   top: -12px;
   right: -12px;
   transform-origin: center;
+}
+
+.search-item {
+  display: flex;
+  align-items: center;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  border-bottom: 1px solid #ccc;
+  width: 460px;
+  background-color: #ffffff;
+  padding: 8px 12px;
+  margin-left: 80px;
+  position: relative;
+  z-index: 100;
+  border: 1px solid #ccc;
+}
+
+.search-item input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 100%;
+  background-color: transparent;
+  margin-left: 8px;
+}
+
+.search-dropdown {
+  background-color: #ffffff;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border: 1px solid #ccc;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  scrollbar-width: thin;
+  border-left: none;
+  border-right: none;
+}
+.search-dropdown li {
+  padding: 8px;
+  cursor: pointer;
+  z-index: 10000;
+}
+.search-dropdown li:hover {
+  background: #f0f0f0;
 }
 
 
