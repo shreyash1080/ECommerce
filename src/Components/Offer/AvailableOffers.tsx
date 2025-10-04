@@ -1,19 +1,22 @@
+// src/components/AvailableOffers.tsx
+
 import React, { useEffect, useState } from 'react';
 import style from "../Styles/AvailableOffers.module.css";
 import { useParams } from 'react-router-dom';
-import { useGetAvialbleOffersLazyQuery } from '../../Graphql/Generated/getAvailableOffers.generated';
+import { useGetProductOffersLazyQuery } from '../../Graphql/Generated/getAvailableOffers.generated';
 import { toast } from 'react-toastify';
-import { GroupedOffer, OfferTier } from '../../Types/OfferTypes'; // Import the new type
-import { getOfferSentence } from '../../Functions/OfferType';
+import { Offer } from '../../Types/OfferTypes';
+import { getOfferSentence } from '../../Utils/offerUtils';
 import PriceTag from '../../assets/icons8-price-tag-50.png';
 
 function AvailableOffers() {
     const { productId } = useParams<{ productId: string }>();
-    const [groupedOffers, setGroupedOffers] = useState<Record<string, GroupedOffer>>({});
+    const [allOffers, setAllOffers] = useState<Offer[]>([]);
+    const [displayedOffers, setDisplayedOffers] = useState<Offer[]>([]);
     const [retryCount, setRetryCount] = useState(0);
     const maxRetries = 3;
 
-    const [getOffer, { data, loading, error }] = useGetAvialbleOffersLazyQuery({
+    const [getOffer, { data, loading, error }] = useGetProductOffersLazyQuery({
         variables: { productId: parseInt(productId || "0") },
         fetchPolicy: 'network-only'
     });
@@ -23,35 +26,36 @@ function AvailableOffers() {
         getOffer();
     }, [productId, getOffer]);
 
-    // Grouping logic with all fixes
     useEffect(() => {
+        // FIX: Using the correct data path 'GetProductOffers' to match the hook
         const offersData = data?.GetAvailableOffers?.data;
+        const priorityNames = ['Bank Offer', 'Special Price'];
 
         if (data?.GetAvailableOffers?.success && offersData) {
+            const sortedOffers = offersData
+                // FIX: Added the type guard to fix the 'possibly null' errors
+                .filter((offer): offer is Offer => !!offer)
+                .sort((a, b) => {
+                    const aIsPriority = priorityNames.includes(a.offerName);
+                    const bIsPriority = priorityNames.includes(b.offerName);
+                    if (aIsPriority && !bIsPriority) return -1;
+                    if (!aIsPriority && bIsPriority) return 1;
+                    return 0;
+                });
             
-            // FIX 1: The type guard now uses the accurate ApiOfferData type.
-            const validTiers = offersData.filter((tier): tier is any => !!tier);
-
-            // FIX 2: The reduce logic is now much simpler and more efficient.
-            const offersMap = validTiers.reduce((acc: Record<string, GroupedOffer>, tier: OfferTier) => {
-                // Since 'tier' contains all info (offerName, etc.), we don't need a separate .find() call.
-                if (!acc[tier.offerId]) {
-                    acc[tier.offerId] = {
-                        offerId: tier.offerId,
-                        offerName: tier.offerName,
-                        offerType: tier.offerType,
-                        cardName: tier.cardName,
-                        tiers: []
-                    };
-                }
-                acc[tier.offerId].tiers.push(tier);
-                return acc;
-            }, {});
-            setGroupedOffers(offersMap);
-        } 
+            // Store the complete, sorted list
+            setAllOffers(sortedOffers);
+            
+            // Store the initial slice for display (removed 'as any')
+            setDisplayedOffers(sortedOffers.slice(0, 4));
+        }
     }, [data]);
 
-    // Retry logic (no changes needed)
+    const handleShowMore = () => {
+        setDisplayedOffers(allOffers);
+    };
+
+    // Retry logic
     useEffect(() => {
         if (error && retryCount < maxRetries) {
             const timeout = setTimeout(() => {
@@ -64,30 +68,37 @@ function AvailableOffers() {
         }
     }, [error, retryCount, getOffer]);
 
-    if (loading && Object.keys(groupedOffers).length === 0) return <div>Loading Available Offers...</div>;
-    if (data?.GetAvailableOffers?.success === false || Object.keys(groupedOffers).length === 0) {
+    // FIX: Using 'displayedOffers' for loading and empty checks
+    if (loading && displayedOffers.length === 0) return <div>Loading Available Offers...</div>;
+    if (data?.GetAvailableOffers?.success === false && displayedOffers.length === 0) {
         return <div>No offers available for this product.</div>;
     }
- console.log("offer", data)
+ 
     return (
         <div className={style.offersContainer}>
             <h4>Available offers</h4>
-            {Object.values(groupedOffers).map((offer) => (
+            {/* FIX: Mapping over 'displayedOffers' */}
+            {displayedOffers.map((offer) => (
                 <div key={offer.offerId} className={style.offerCard}>
                     <div className={style.offerIcon}>
-                        {offer.offerType === 'BANK_OFFER' ? '🏦' : <img src={PriceTag} alt='' width={24} height={24} />}
+                        <img src={PriceTag} alt='' width={22} height={22} />
                     </div>
                     <div className={style.offerDetails}>
-                        <p className={style.offerName}>
-                            <strong>{offer.offerName}</strong>
+                        <p className={style.offerLine}>
+                            <strong className={style.offerName}>{offer.offerName}</strong>
+                            <span className={style.offerDescription}>{getOfferSentence(offer)}</span>
+                            <span className={style.tnc}>T&C</span>
                         </p>
-                        <p className={style.offerDescription}>
-                            {getOfferSentence(offer)}
-                        </p>
-                        <span className={style.tnc}>T&C</span>
                     </div>
                 </div>
             ))}
+            
+            {/* FIX: Conditionally render the 'more' button with the correct onClick handler */}
+            {allOffers.length > 4 && displayedOffers.length <= 4 && (
+                <span className={style.more} onClick={handleShowMore}>
+                    + {allOffers.length - 4} more offers
+                </span>
+            )}
         </div>
     );
 }

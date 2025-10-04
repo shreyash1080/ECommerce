@@ -1,30 +1,25 @@
-import { OfferTypeEnum } from "../Enums/OfferTypeEnum";
+// src/types/offerTypes.ts
 
-// This new type EXACTLY matches the shape of each object returned by the GraphQL query.
-// It contains properties from both the Offer and the Tier.
-export type OfferTier = {
-    // Offer Properties
+export interface Offer {
     offerId: number;
     offerName: string;
-    offerType: OfferTypeEnum;
-    cardName: string | null;
-    endDate: any; // Or string/Date depending on your GraphQL scalar type
-
-    // Tier Properties
-    tierId: number;
-    description: string | null;
-    minQuantity: number | null;
-    minPurchaseAmount: number | null;
-    discountType: "FLAT" | "PERCENTAGE";
+    offerDescription?: string | null;
+    discountType: 'Percentage' | 'FixedAmount';
     discountValue: number;
-    maxDiscountAmount: number | null;
-};
-
-// The GroupedOffer type now uses an array of the accurate ApiOfferData type
-export type GroupedOffer = {
-    offerId: number;
-    offerName: string;
-    offerType: OfferTypeEnum;
-    cardName: string | null;
-    tiers: OfferTier[];
-};
+    maxDiscountAmount?: number | null;
+    minPurchaseValue?: number | null;
+    minPurchaseQuantity?: number | null;
+    offerCode?: string | null;
+    isForAllProducts: boolean;
+    isForCategory: boolean;
+    categoryName?: string | null;
+    isForProduct: boolean;
+    productId?: number | null;
+    isForBankCard: boolean;
+    bankName?: string | null;
+    cardType?: string | null;
+    startDate: string; // Dates are strings in JSON
+    endDate: string;
+    isActive: boolean;
+    createdDate: string;
+  }

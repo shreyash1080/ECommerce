@@ -3,74 +3,75 @@ import * as Types from './graphql';
 import { gql } from '@apollo/client';
 import * as Apollo from '@apollo/client';
 const defaultOptions = {} as const;
-export type GetAvialbleOffersQueryVariables = Types.Exact<{
+export type GetProductOffersQueryVariables = Types.Exact<{
   productId: Types.Scalars['Int']['input'];
 }>;
 
 
-export type GetAvialbleOffersQuery = { __typename?: 'Query', GetAvailableOffers: { __typename?: 'ServiceResponseOfListOfAvailableOffersModel', success: boolean, message: string, data?: Array<{ __typename?: 'AvailableOffersModel', offerId: number, supplierId?: number | null, isCardOffer: boolean, cardName?: string | null, startDate: any, endDate?: any | null, minPurchaseAmount?: any | null, maxDiscountAmount?: any | null, createdAt: any, updatedAt: any, categoryName?: string | null, offerName: string, offerCode?: string | null, offerPercentage: any, isForSupplier: boolean, productId?: number | null, isForProduct: boolean, categoryId?: number | null, isForCategory: boolean, isCommon: boolean } | null> | null } };
+export type GetProductOffersQuery = { __typename?: 'Query', GetAvailableOffers: { __typename?: 'ServiceResponseOfListOfAvailableOffersModel', success: boolean, message: string, data?: Array<{ __typename?: 'AvailableOffersModel', offerId: number, offerName: string, offerDescription?: string | null, discountType: string, discountValue: any, maxDiscountAmount?: any | null, minPurchaseValue?: any | null, minPurchaseQuantity?: number | null, offerCode?: string | null, isForAllProducts: boolean, isForCategory: boolean, categoryName?: string | null, isForProduct: boolean, productId?: number | null, isForBankCard: boolean, bankName?: string | null, cardType?: string | null, startDate: any, endDate: any, isActive: boolean, createdDate: any } | null> | null } };
 
 
-export const GetAvialbleOffersDocument = gql`
-    query GetAvialbleOffers($productId: Int!) {
+export const GetProductOffersDocument = gql`
+    query GetProductOffers($productId: Int!) {
   GetAvailableOffers(productId: $productId) {
     success
     message
     data {
       offerId
-      supplierId
-      isCardOffer
-      cardName
+      offerName
+      offerDescription
+      discountType
+      discountValue
+      maxDiscountAmount
+      minPurchaseValue
+      minPurchaseQuantity
+      offerCode
+      isForAllProducts
+      isForCategory
+      categoryName
+      isForProduct
+      productId
+      isForBankCard
+      bankName
+      cardType
       startDate
       endDate
-      minPurchaseAmount
-      maxDiscountAmount
-      createdAt
-      updatedAt
-      categoryName
-      offerName
-      offerCode
-      offerPercentage
-      isForSupplier
-      productId
-      isForProduct
-      categoryId
-      isForCategory
-      isCommon
+      isActive
+      createdDate
     }
   }
 }
     `;
 
 /**
- * __useGetAvialbleOffersQuery__
+ * __useGetProductOffersQuery__
  *
- * To run a query within a React component, call `useGetAvialbleOffersQuery` and pass it any options that fit your needs.
- * When your component renders, `useGetAvialbleOffersQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * To run a query within a React component, call `useGetProductOffersQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetProductOffersQuery` returns an object from Apollo Client that contains loading, error, and data properties
  * you can use to render your UI.
  *
  * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
  *
  * @example
- * const { data, loading, error } = useGetAvialbleOffersQuery({
+ * const { data, loading, error } = useGetProductOffersQuery({
  *   variables: {
  *      productId: // value for 'productId'
  *   },
  * });
  */
-export function useGetAvialbleOffersQuery(baseOptions: Apollo.QueryHookOptions<GetAvialbleOffersQuery, GetAvialbleOffersQueryVariables> & ({ variables: GetAvialbleOffersQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+export function useGetProductOffersQuery(baseOptions: Apollo.QueryHookOptions<GetProductOffersQuery, GetProductOffersQueryVariables> & ({ variables: GetProductOffersQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
         const options = {...defaultOptions, ...baseOptions}
-        return Apollo.useQuery<GetAvialbleOffersQuery, GetAvialbleOffersQueryVariables>(GetAvialbleOffersDocument, options);
+        return Apollo.useQuery<GetProductOffersQuery, GetProductOffersQueryVariables>(GetProductOffersDocument, options);
       }
-export function useGetAvialbleOffersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAvialbleOffersQuery, GetAvialbleOffersQueryVariables>) {
+export function useGetProductOffersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetProductOffersQuery, GetProductOffersQueryVariables>) {
           const options = {...defaultOptions, ...baseOptions}
-          return Apollo.useLazyQuery<GetAvialbleOffersQuery, GetAvialbleOffersQueryVariables>(GetAvialbleOffersDocument, options);
+          return Apollo.useLazyQuery<GetProductOffersQuery, GetProductOffersQueryVariables>(GetProductOffersDocument, options);
         }
-export function useGetAvialbleOffersSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAvialbleOffersQuery, GetAvialbleOffersQueryVariables>) {
+export function useGetProductOffersSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProductOffersQuery, GetProductOffersQueryVariables>) {
           const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
-          return Apollo.useSuspenseQuery<GetAvialbleOffersQuery, GetAvialbleOffersQueryVariables>(GetAvialbleOffersDocument, options);
+          return Apollo.useSuspenseQuery<GetProductOffersQuery, GetProductOffersQueryVariables>(GetProductOffersDocument, options);
         }
-export type GetAvialbleOffersQueryHookResult = ReturnType<typeof useGetAvialbleOffersQuery>;
-export type GetAvialbleOffersLazyQueryHookResult = ReturnType<typeof useGetAvialbleOffersLazyQuery>;
-export type GetAvialbleOffersSuspenseQueryHookResult = ReturnType<typeof useGetAvialbleOffersSuspenseQuery>;
-export type GetAvialbleOffersQueryResult = Apollo.QueryResult<GetAvialbleOffersQuery, GetAvialbleOffersQueryVariables>;
+export type GetProductOffersQueryHookResult = ReturnType<typeof useGetProductOffersQuery>;
+export type GetProductOffersLazyQueryHookResult = ReturnType<typeof useGetProductOffersLazyQuery>;
+export type GetProductOffersSuspenseQueryHookResult = ReturnType<typeof useGetProductOffersSuspenseQuery>;
+export type GetProductOffersQueryResult = Apollo.QueryResult<GetProductOffersQuery, GetProductOffersQueryVariables>;

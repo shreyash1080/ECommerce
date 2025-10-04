@@ -65,26 +65,27 @@ export enum ApplyPolicy {
 
 export type AvailableOffersModel = {
   __typename?: 'AvailableOffersModel';
-  cardName?: Maybe<Scalars['String']['output']>;
-  categoryId?: Maybe<Scalars['Int']['output']>;
+  bankName?: Maybe<Scalars['String']['output']>;
+  cardType?: Maybe<Scalars['String']['output']>;
   categoryName?: Maybe<Scalars['String']['output']>;
-  createdAt: Scalars['DateTime']['output'];
-  endDate?: Maybe<Scalars['DateTime']['output']>;
-  isCardOffer: Scalars['Boolean']['output'];
-  isCommon: Scalars['Boolean']['output'];
+  createdDate: Scalars['DateTime']['output'];
+  discountType: Scalars['String']['output'];
+  discountValue: Scalars['Decimal']['output'];
+  endDate: Scalars['DateTime']['output'];
+  isActive: Scalars['Boolean']['output'];
+  isForAllProducts: Scalars['Boolean']['output'];
+  isForBankCard: Scalars['Boolean']['output'];
   isForCategory: Scalars['Boolean']['output'];
   isForProduct: Scalars['Boolean']['output'];
-  isForSupplier: Scalars['Boolean']['output'];
   maxDiscountAmount?: Maybe<Scalars['Decimal']['output']>;
-  minPurchaseAmount?: Maybe<Scalars['Decimal']['output']>;
+  minPurchaseQuantity?: Maybe<Scalars['Int']['output']>;
+  minPurchaseValue?: Maybe<Scalars['Decimal']['output']>;
   offerCode?: Maybe<Scalars['String']['output']>;
+  offerDescription?: Maybe<Scalars['String']['output']>;
   offerId: Scalars['Int']['output'];
   offerName: Scalars['String']['output'];
-  offerPercentage: Scalars['Decimal']['output'];
   productId?: Maybe<Scalars['Int']['output']>;
   startDate: Scalars['DateTime']['output'];
-  supplierId?: Maybe<Scalars['Int']['output']>;
-  updatedAt: Scalars['DateTime']['output'];
 };
 
 export type EcomProductModel = {

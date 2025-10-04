@@ -86,7 +86,7 @@ function ViewCart() {
                     </tr>
                     <tr>
                       <td className={style.totalAmountText}>Total Amount:</td>
-                      <td className={style.totalAmount}>
+                      <td className={`${style.totalAmount} ${style.priceDetailsPrice}`}>
                         &#8377;{Math.round(totalAmount - totalDiscount - buymoreAmt)}
                       </td>
                     </tr>

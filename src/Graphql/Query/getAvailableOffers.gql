@@ -1,31 +1,29 @@
-query GetAvialbleOffers($productId:Int!)
-{
-    GetAvailableOffers(productId: $productId)
-    {
-        success
-        message
-        data
-        {
-            offerId
-            supplierId
-            isCardOffer
-            cardName
-            startDate
-            endDate
-            minPurchaseAmount
-            maxDiscountAmount
-            createdAt
-            updatedAt
-            categoryName
-            offerName
-            offerCode
-            offerPercentage
-            isForSupplier
-            productId
-            isForProduct
-            categoryId
-            isForCategory
-            isCommon
-        }
+query GetProductOffers($productId: Int!) {
+  GetAvailableOffers(productId: $productId) {
+    success
+    message
+    data {
+      offerId
+      offerName
+      offerDescription
+      discountType
+      discountValue
+      maxDiscountAmount
+      minPurchaseValue
+      minPurchaseQuantity
+      offerCode
+      isForAllProducts
+      isForCategory
+      categoryName
+      isForProduct
+      productId
+      isForBankCard
+      bankName
+      cardType
+      startDate
+      endDate
+      isActive
+      createdDate
     }
+  }
 }
