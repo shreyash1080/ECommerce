@@ -88,6 +88,16 @@ export type AvailableOffersModel = {
   startDate: Scalars['DateTime']['output'];
 };
 
+export type EcomAdminPromotionalContentModel = {
+  __typename?: 'EcomAdminPromotionalContentModel';
+  category: Scalars['String']['output'];
+  displayLocation: Scalars['String']['output'];
+  id: Scalars['Int']['output'];
+  imageData: Scalars['String']['output'];
+  mimeType: Scalars['String']['output'];
+  promotionalType: Scalars['String']['output'];
+};
+
 export type EcomProductModel = {
   __typename?: 'EcomProductModel';
   category?: Maybe<Scalars['String']['output']>;
@@ -205,6 +215,7 @@ export type QlResponseUserModel = {
 export type Query = {
   __typename?: 'Query';
   GetAvailableOffers: ServiceResponseOfListOfAvailableOffersModel;
+  GetEcomAdminPromotionalContentsAsync: ServiceResponseOfListOfEcomAdminPromotionalContentModel;
   GetEcomProductByIdAsync: ServiceResponseOfEcomProductModel;
   GetEcomProductsAsync: ServiceResponseOfListOfEcomProductModel;
   GetProductsAsync: Array<ProductModel>;
@@ -215,6 +226,11 @@ export type Query = {
 
 export type QueryGetAvailableOffersArgs = {
   productId: Scalars['Int']['input'];
+};
+
+
+export type QueryGetEcomAdminPromotionalContentsAsyncArgs = {
+  displayLocation: Scalars['String']['input'];
 };
 
 
@@ -263,6 +279,13 @@ export type ServiceResponseOfEcomProductModel = {
 export type ServiceResponseOfListOfAvailableOffersModel = {
   __typename?: 'ServiceResponseOfListOfAvailableOffersModel';
   data?: Maybe<Array<Maybe<AvailableOffersModel>>>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfListOfEcomAdminPromotionalContentModel = {
+  __typename?: 'ServiceResponseOfListOfEcomAdminPromotionalContentModel';
+  data?: Maybe<Array<Maybe<EcomAdminPromotionalContentModel>>>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };

@@ -1,0 +1,23 @@
+
+.Container{
+    width: 460px;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    background-color: aliceblue;
+}
+.Container > span{
+    color: rgb(0, 0, 0);
+    font-size: 24px;
+    padding: 10px;
+    font-weight: 600;
+}
+.GridContainer{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px;
+    width: 460px;
+    height: 600px;
+}
+

@@ -1,0 +1,16 @@
+query GetEcomAdminPromotionalContentsAsync($displayLocation: String!) {
+  GetEcomAdminPromotionalContentsAsync(displayLocation: $displayLocation)
+  {
+    success
+    message
+    data
+    {
+      id
+      imageData
+      mimeType
+      promotionalType
+      category
+      displayLocation
+    }
+  }
+}

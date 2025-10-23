@@ -4,13 +4,14 @@ import { roundToNearest10 } from "../Utils/priceUtils";
 
 interface ProductProps {
   id: number | null;
-  image: string; // fix: image should be string, not ReactNode
+  image: string; 
   title: string;
   price: string;
-  discount : number | null; // fix: discount should be number or null
-  displayStyle?: string; // optional, if you want to use it for styling
+  discount : number | null;
+  displayStyle?: string; 
   onClick?: (id : number | null) => void; 
-  category?: string; // optional, if you want to use it for category display
+  category?: string; 
+  display_text?: string; 
 }
 
 const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price ,discount,onClick, displayStyle,category}) => {
@@ -19,7 +20,7 @@ const CarsousleProduct: React.FC<ProductProps> = ({ id, image, title, price ,dis
     onClick={() => onClick && onClick(id)}>
       <div className={style.productImage}>
         <img
-          src={image || "/placeholder.png"} // fallback if no image
+          src={image || "/placeholder.png"}
           alt={title}
           className={style.productImg}
         />
