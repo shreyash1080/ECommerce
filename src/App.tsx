@@ -17,6 +17,7 @@ import ProductDetailPage from './Product';
 import ViewProduct from './Product/ViewProduct';
 import ViewCart from './Product/Cart';
 import { persistor } from './ReduxStore/store';
+import CheckoutPage from './Product/Checkout';
 function App() {
   return (
     <ApolloProvider client={apolloClient}>
@@ -75,6 +76,7 @@ function RouteWithNavBar() {
           <Route path='/product/:category' element={<ProductDetailPage />} />
           <Route path='/viewProduct/:productId' element={<ViewProduct />} />
           <Route path='/Cart' element={<ViewCart />} />
+          <Route path='/Checkout' element={ <CheckoutPage />} />
         </Route>
       </Routes>
     </>

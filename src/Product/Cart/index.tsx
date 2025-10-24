@@ -2,8 +2,10 @@ import style from "../../CSS/Cart.module.css";
 import CartItem from "./CartItem";
 import type { RootState } from "../../ReduxStore/store";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 function ViewCart() {
+  const navigate = useNavigate();
   const cartItems = useSelector(
     (state: RootState) => state.persistedCartReducer.cartReducer.items
   );
@@ -21,6 +23,10 @@ function ViewCart() {
     0
   );
   const buymoreAmt = cartItems.length > 1 ? 50 : 0;
+  function handlePlaceOrder(): void {
+   navigate("/checkout");
+  }
+
   return (
     <div className={style.cartContainer}>
       {cartItems && cartItems.length > 0 ?
@@ -39,6 +45,9 @@ function ViewCart() {
                 )}
               </div>
             </div>
+            <div className={style.placeOrder}>
+                <button className={style.placeOrderBtn} onClick={() => handlePlaceOrder()}>Place Order</button>
+              </div>
           </div><div>
               <div id={style.billingDetails}>
                 <h2>PRICE DETAILES</h2>
@@ -97,13 +106,18 @@ function ViewCart() {
                   this order
                 </span>
               </div>
-            </div></>
+            </div>
+            <div className={style.footer}>
+              <hr />
+              Policies:Returns Policy | Terms of use | Security Privacy © 2025-26 Ecommerce.com
+            </div>
+            </>
 ):
 (
   <div className={style.emptyCart}>
     <p>Cart is Empty- Change It Letter _DEV</p>
     <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjIwc29rOWJ5NmduOG8wNTdpeTJsa2NnaGc3emZhN25uM3A0cmVyNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/giXLnhxp60zEEIkq8K/giphy.gif" alt="" /></div>
-)}
+)}       <hr />
     </div>
   );
 }

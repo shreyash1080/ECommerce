@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import style from "../CSS/ProductClickDisplay.module.css";
-import { useNavigate } from "react-router-dom";
 
 interface ProductClickDisplayProps {
   id?: string;
@@ -45,11 +44,8 @@ const ProductClickDisplay: React.FC<ProductClickDisplayProps> = ({
     }
   }, [discount]);
   function handleOnProductClick(productId: string | undefined): void {
-    // if (productId) {
-    //     navigate(`/viewProduct/${productId}`); // Navigate relative to the current path
-    //   }
+
     if (productId) {
-      // This will open /viewProduct/some-id in a new tab
       window.open(`/viewProduct/${productId}`, "_blank");
     }
   }

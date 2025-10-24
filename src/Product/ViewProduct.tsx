@@ -122,7 +122,9 @@ const ViewProduct = () => {
               >
                 <img src={CartIcon} alt="" width={24} height={24} /> Add to Cart
               </button>
-              <button className={style.buyNowProductButton}>
+              <button className={style.buyNowProductButton}
+               onClick={handleAddToCart}
+               >
                 <img src={Bolt} alt="" width={24} height={24} /> Buy Now
               </button>
             </div>

@@ -1,10 +1,12 @@
 
 .Container{
-    width: 460px;
+    width: 440px;
     height: 600px;
     display: flex;
     flex-direction: column;
-    background-color: aliceblue;
+    background-color: rgb(255, 255, 255);
+    margin-left: 20px;
+    margin-bottom: 10px;
 }
 .Container > span{
     color: rgb(0, 0, 0);
@@ -21,3 +23,11 @@
     height: 600px;
 }
 
+.promotionalType{
+    color: rgb(21, 114, 21);
+    font-weight: 600;
+}
+.content{
+    display: flex;
+    flex-direction: column;
+}
