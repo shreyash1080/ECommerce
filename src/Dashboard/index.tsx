@@ -50,7 +50,7 @@ export const Dashboard = () => {
         <br />
         {
 carouselConfigurations.length != 0 && (
-    carouselConfigurations.map((config, index) => {
+    carouselConfigurations.slice(0, 2).map((config, index) => {
         return (
             <ProductCarsousle
             key={index}
@@ -64,9 +64,32 @@ carouselConfigurations.length != 0 && (
     })
 )}
         <br />
-        <GridFourItems 
+       <div style={{display:'flex',flexDirection:'row'}}>
+       <GridFourItems 
         displayLocation="1SpecialOffer"
         />
+      <GridFourItems 
+        displayLocation="1SpecialOffer"
+        />
+      <GridFourItems 
+        displayLocation="1SpecialOffer"
+        />
+       </div>
+       {
+carouselConfigurations.length != 0 && (
+    carouselConfigurations.slice(2,3).map((config, index) => {
+        return (
+            <ProductCarsousle
+            key={index}
+            id={config.id}
+            title={config.title}
+            categories={config.categories}
+            limit={config.limit}
+            displayStyle={config.display_style}
+            />
+        );
+    })
+)}
           </>
         )
 }

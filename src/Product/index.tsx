@@ -42,7 +42,7 @@ const ProductDetailPage: React.FC = () => {
                   discount={product.discount}
                   image={
                     imageData
-                      ? // 3. Use the extracted imageData string. 'product.productImages' is checked for null/undefined by 'hasImage'
+                      ?
                         `data:${
                           product.productImages![0]?.mimeType
                         };base64,${imageData}`

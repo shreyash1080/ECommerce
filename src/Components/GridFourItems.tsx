@@ -55,7 +55,10 @@ function GridFourItems({ displayLocation }: GridFourItemsProps) {
               alt={item?.category || "Promotion"} 
               width={200} height={200}
             />
-            <span>Upto 10% Off</span>
+          <div className={style.content}>
+            <span>{item?.category}</span>
+            <span className={style.promotionalType}>{item?.promotionalType}</span>
+          </div>
           </div>
         ))}
       </div>
