@@ -26,11 +26,32 @@
     padding: 15px;
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
 }
 .address>p{
  font-size: 20;
     font-weight: 600;
 }
+
+.AddAddressBtn{
+    border: none;
+    background-color: rgb(246, 104, 28);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.disabledBtn {
+    background-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+  }
+  
 #billingDetails{
     background-color: rgb(255, 255, 255);
     height: 520px;
@@ -111,4 +132,30 @@ font-size: 20px;
 }
 .footer{
     text-align: right;
+}
+
+@media screen and (max-width: 768px) {
+    .cartContainer{
+        grid-template-columns: 1fr;
+    }
+    #billingDetails{
+        margin-left: 0;
+        height: auto;
+    }
+    
+    .AddAddressBtn {
+        padding: 8px 12px;
+        font-size: 14px;
+        margin-left: 0px;
+    }
+    .address{
+        flex-direction: column;
+ align-items: flex-end;
+        gap: 10px;
+    }
+    .AddAddressBtn{
+
+
+    align-items: flex-end;
+}
 }

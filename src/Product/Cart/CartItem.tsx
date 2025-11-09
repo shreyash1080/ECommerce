@@ -37,7 +37,7 @@ function CartItem({ cartItems }: any) {
       </div>
       <div className={style.productDetails}>
         <h2>{cartItems.name}</h2>
-        <p>{cartItems.description}</p>
+        <p>{cartItems.description.length > 100 ? cartItems.description.slice(0, 100) + "..." : cartItems.description}</p>
         <p>Seller: {cartItems.seller}</p>
         <div className={style.viewProductRightPrice}>
           <div className={style.priceDetails}>

@@ -3,12 +3,21 @@ import CartItem from "./CartItem";
 import type { RootState } from "../../ReduxStore/store";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useCreateNewOrderMutation } from "../../Graphql/Generated/createNewOrder.generated";
+import { toast } from "react-toastify";
+import { useAuth } from "../../Components/useAuthHook";
+import { OrderAddressInput } from "../../Graphql/Generated/graphql";
+import { useState } from "react";
+import { Tooltip } from '@mui/material';
+
 
 function ViewCart() {
   const navigate = useNavigate();
   const cartItems = useSelector(
     (state: RootState) => state.persistedCartReducer.cartReducer.items
   );
+  const [address, setAddress] =  useState<OrderAddressInput>({} as OrderAddressInput);
+
   const totalAmount = cartItems.reduce(
     (total, item) =>
       total +
@@ -22,10 +31,66 @@ function ViewCart() {
       (((item?.price || 0) * (item.discount || 0)) / 100) * item.quantity,
     0
   );
+  const shiipingAmount = totalAmount > 500 ? 0 : 50;
+
+  const [addUserDetails] = useCreateNewOrderMutation({
+    onCompleted: () => {
+      toast.success("Order Placed Successfully!");
+      navigate("/login");
+    },
+    onError: (error) => {
+      toast.error(`Errort: ${error}`);
+    },
+  });
+  const userId = useAuth();
   const buymoreAmt = cartItems.length > 1 ? 50 : 0;
   function handlePlaceOrder(): void {
    navigate("/checkout");
+   addUserDetails({
+    variables: {
+     orderInput : {
+      customerId : userId?.toString() || "",
+       orderItems : cartItems.map((item) => ({
+        productId : item?.id || "",
+        quantity : item?.quantity || 0,
+        unitPrice : item?.price,
+        discountAmount : ((item?.price || 0) * (item?.discount || 0)) / 100,
+        variantId : null,
+        taxAmount : totalAmount * 0.18,
+       })),
+       shippingAmount : shiipingAmount,
+       shippingMethod : null,
+       orderAddresses : 
+        [{
+          addressTypeId : 1,
+          firstName : "John",
+          lastName : "Doe",
+          email:"abc",
+          phone: "1234567890",
+          addressLine1 : "123, Main Street",
+          addressLine2 : "",
+          city : "City",
+          state : "State",
+          country : "Country",
+          postalCode: "416120"
+        } as unknown as OrderAddressInput],
+      },
+    },
+  });
   }
+
+  // 🔹 Fallback for formatted display
+  const renderAddress = () => {
+    if (!address || address.addressLine1 == undefined)
+      {return <span className={style.noAddress}>No Address Selected</span>;}
+      else{
+    return (
+      <span>
+        {address.addressLine1}, {address.city}, {address.state} - {address.postalCode}
+      </span>
+    );}
+  };
+
 
   return (
     <div className={style.cartContainer}>
@@ -34,7 +99,8 @@ function ViewCart() {
       (
       <><div>
             <div className={style.address}>
-              <p>Deliver to: John Doe, 123, Main Street, City, Country</p>
+              <p>Deliver to:  {renderAddress()}</p>
+              <button className={style.AddAddressBtn} >Add Address</button>
             </div>
             <div className={style.cartItems}>
               <div>
@@ -46,7 +112,14 @@ function ViewCart() {
               </div>
             </div>
             <div className={style.placeOrder}>
-                <button className={style.placeOrderBtn} onClick={() => handlePlaceOrder()}>Place Order</button>
+            <Tooltip title="Please Add Address to Place Order">
+  <span>
+                <button  className={`${style.placeOrderBtn} ${!address ? style.disabledBtn : ""}`} 
+                         onClick={() => handlePlaceOrder()}
+                         disabled={!address || address.email === undefined} 
+                         >Place Order</button>
+                           </span>
+</Tooltip>
               </div>
           </div><div>
               <div id={style.billingDetails}>
