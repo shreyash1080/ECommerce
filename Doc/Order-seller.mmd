@@ -1,48 +1,43 @@
-%% E-commerce Real-time Order Flow
+%% Your E-commerce System Architecture
 graph TD
     
-    %% --- 1. Define Styles for Components ---
-    classDef frontend fill:#e0f7fa,stroke:#00796b,stroke-width:2px
-    classDef backend fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
-    classDef data fill:#fff3e0,stroke:#f57c00,stroke-width:2px
-    classDef user fill:#fce4ec,stroke:#d81b60,stroke-width:2px
+    %% --- Define Styles ---
+    classDef user fill:#f9f,stroke:#333,stroke-width:2px
+    classDef frontend fill:#ccf,stroke:#333,stroke-width:2px
+    classDef backend fill:#cfc,stroke:#333,stroke-width:2px
+    classDef data fill:#f80,stroke:#333,stroke-width:2px
 
-    %% --- 2. Define Actors and Subgraphs ---
-    Customer(fa:fa-user Customer):::user
-    Seller[fa:fa-user-tie Seller/Admin]:::user
+    %% --- Actors ---
+    User[Customer]:::user
+    Admin[Seller/Admin]:::user
 
-    subgraph "Frontend Applications"
-        WebApp[fa:fa-shopping-cart E-commerce Site (React)]:::frontend
-        AdminDashboard[fa:fa-chart-line Admin Dashboard (React)]:::frontend
+    subgraph FrontendApplications
+        direction LR
+        WebApp[React E-commerce Site]:::frontend
+        AdminDashboard[React Admin Dashboard]:::frontend
     end
 
-    subgraph "Backend API & Services"
-        GraphQL_API[fa:fa-server C# .NET API (GraphQL)]:::backend
-        OrderConsumer[fa:fa-cogs Order Consumer Service]:::backend
-        RealtimeService[fa:fa-rss Real-time Service (SignalR)]:::backend
+    subgraph BackendAPILayer
+        direction TB
+        GraphQL_API[CSharp .NET API GraphQL]:::backend
+        WebSocket_Service[Real-time Service]:::backend
     end
 
-    subgraph "Data & Messaging"
-        DB[fa:fa-database SQL Server (EcomUsers DB)]:::data
-        Kafka[fa:fa-random Kafka Topic: 'NewOrders']:::data
+    subgraph DataAndMessaging
+        direction LR
+        DB[SQL Server EcomUsers DB]:::data
+        Kafka[Apache Kafka]:::data
     end
 
-    %% --- 3. Define The Data Flow ---
+    %% --- Define Data Flows ---
+    User --> WebApp
+    Admin --> AdminDashboard
+
+    WebApp -->|HTTP/GraphQL| GraphQL_API
+    AdminDashboard -->|HTTP/GraphQL| GraphQL_API
     
-    %% Customer places an order
-    Customer -- "1. Places Order" --> WebApp
-    WebApp -- "2. CreateOrder (GraphQL Mutation)" --> GraphQL_API
+    GraphQL_API -->|Reads/Writes Users & Products| DB
+    GraphQL_API -->|Publishes OrderCreated| Kafka
 
-    %% Backend processes the order in two parallel steps
-    GraphQL_API -- "3a. Writes to Database" --> DB
-    GraphQL_API -- "3b. Publishes Message" --> Kafka
-
-    %% Real-time update flow to the Admin
-    Kafka -- "4. Consumes Event" --> OrderConsumer
-    OrderConsumer -- "5. Triggers Notification" --> RealtimeService
-    RealtimeService -- "6. Pushes (SignalR)" --> AdminDashboard
-    AdminDashboard -- "7. Displays New Order" --> Seller
-    
-    %% Standard data flow for the Admin (non-real-time)
-    Seller -- "Views Dashboard" --> AdminDashboard
-    AdminDashboard -- "Fetches Data (GraphQL Query)" --> GraphQL_API
+    Kafka -->|OrderCreated Event| WebSocket_Service
+    WebSocket_Service -->|Real-time Update| AdminDashboard
