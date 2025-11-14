@@ -12,21 +12,21 @@ graph TD
     User[Customer]:::user
     Admin[Seller/Admin]:::user
 
-    subgraph Frontend Applications
+    subgraph FrontendApplications
         direction LR
         WebApp[React E-commerce Site]:::frontend
         AdminDashboard[React Admin Dashboard]:::frontend
     end
 
-    subgraph Backend API Layer
+    subgraph BackendAPILayer
         direction TB
-        GraphQL_API[C# .NET API (GraphQL)]:::backend
+        GraphQL_API[CSharp .NET API GraphQL]:::backend
         WebSocket_Service[Real-time Service]:::backend
     end
 
-    subgraph Data & Messaging
+    subgraph DataAndMessaging
         direction LR
-        DB[SQL Server (EcomUsers DB)]:::data
+        DB[SQL Server EcomUsers DB]:::data
         Kafka[Apache Kafka]:::data
     end
 
