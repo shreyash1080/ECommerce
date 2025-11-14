@@ -2,8 +2,7 @@ graph TD
     A[React (Customer FE)] --> B[GraphQL API Gateway (.NET)]
     B --> C[Event Publisher]
     C --> D[Kafka Topic: order.placed.evt]
-
-    D --> E[Order Service<br/>(writes to DB)]
-    D --> F[Seller Dashboard Service<br/>(Kafka consumer)]
-    D --> G[Notification Service<br/>(Kafka → WebSocket/SignalR)]
-    D --> H[Admin Analytics Service<br/>(Kafka → BI / Elastic / Data Lake)]
+    D --> E[Order Service (writes to DB)]
+    D --> F[Seller Dashboard Service (Kafka consumer)]
+    D --> G[Notification Service (SignalR/WebSocket)]
+    D --> H[Admin Analytics Service (BI / Elastic / Data Lake)]
