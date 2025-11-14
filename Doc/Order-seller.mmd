@@ -1,42 +1,9 @@
-React (Customer FE)
-   |
-   v
-GraphQL API Gateway (.NET)
-   |
-   v
-Event Publisher → Kafka Topic (order.placed.evt)
-   |
-   +----> Order Service (writes to DB)
-   |
-   +----> Seller Dashboard Service (Kafka consumer)
-   |
-   +----> Notification Service (Kafka consumer → WebSocket/SignalR)
-   |
-   +----> Admin Analytics Service (Kafka consumer → BI / Elastic / Data Lake)
-
-
-   | Topic Name                  | Description                                              |
-| --------------------------- | -------------------------------------------------------- |
-| `order.placed.evt`          | Triggered when a new order is created                    |
-| `order.updated.evt`         | Triggered when order status changes (Shipped, Delivered) |
-| `order.cancelled.evt`       | For cancellations                                        |
-| `product.stock.updated.evt` | For inventory updates                                    |
-
-Seller Dashboard Service (Kafka Consumer)
-```mermaid
 graph TD
     A[React (Customer FE)] --> B[GraphQL API Gateway (.NET)]
     B --> C[Event Publisher]
-    C --> D[Kafka Topic (order.placed.evt)]
-    D --> E[Order Service (writes to DB)]
-    D --> F[Seller Dashboard Service (Kafka consumer)]
-    D --> G[Notification Service (Kafka consumer → WebSocket/SignalR)]
-    D --> H[Admin Analytics Service (Kafka consumer → BI / Elastic / Data Lake)]
-Subscribed to order.placed.evt.
+    C --> D[Kafka Topic: order.placed.evt]
 
-Filters messages for that specific seller.
-
-Writes to a SellerOrders table or a Redis cache for faster UI reads.
-
-Pushes updates to Seller React app in real-time using SignalR / WebSocket.
-
+    D --> E[Order Service<br/>(writes to DB)]
+    D --> F[Seller Dashboard Service<br/>(Kafka consumer)]
+    D --> G[Notification Service<br/>(Kafka → WebSocket/SignalR)]
+    D --> H[Admin Analytics Service<br/>(Kafka → BI / Elastic / Data Lake)]
