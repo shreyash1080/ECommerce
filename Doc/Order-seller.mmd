@@ -1,39 +1,48 @@
-graph LR
+%% E-commerce Real-time Order Flow
+graph TD
+    
+    %% --- 1. Define Styles for Components ---
+    classDef frontend fill:#e0f7fa,stroke:#00796b,stroke-width:2px
+    classDef backend fill:#e8f5e9,stroke:#388e3c,stroke-width:2px
+    classDef data fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef user fill:#fce4ec,stroke:#d81b60,stroke-width:2px
 
-%% Styles
-classDef user fill:#ffe6ff,stroke:#444,stroke-width:1px
-classDef fe fill:#e0e7ff,stroke:#444,stroke-width:1px
-classDef be fill:#e6ffe6,stroke:#444,stroke-width:1px
-classDef data fill:#ffd8b1,stroke:#444,stroke-width:1px
+    %% --- 2. Define Actors and Subgraphs ---
+    Customer(fa:fa-user Customer):::user
+    Seller[fa:fa-user-tie Seller/Admin]:::user
 
-%% Frontend
-Customer[Customer React App]:::fe
-Seller[Seller Admin Dashboard]:::fe
+    subgraph "Frontend Applications"
+        WebApp[fa:fa-shopping-cart E-commerce Site (React)]:::frontend
+        AdminDashboard[fa:fa-chart-line Admin Dashboard (React)]:::frontend
+    end
 
-%% Backend Layer
-subgraph Backend .NET
-    GraphQL_API[GraphQL API - CreateOrder]:::be
-    EventPublisher[OrderCreated Event Publisher]:::be
-end
+    subgraph "Backend API & Services"
+        GraphQL_API[fa:fa-server C# .NET API (GraphQL)]:::backend
+        OrderConsumer[fa:fa-cogs Order Consumer Service]:::backend
+        RealtimeService[fa:fa-rss Real-time Service (SignalR)]:::backend
+    end
 
-%% Infra
-subgraph Infra
-    DB[(SQL Server Database)]:::data
-    Kafka[(Kafka Topic: order.placed.evt)]:::data
-end
+    subgraph "Data & Messaging"
+        DB[fa:fa-database SQL Server (EcomUsers DB)]:::data
+        Kafka[fa:fa-random Kafka Topic: 'NewOrders']:::data
+    end
 
-%% Real-time
-subgraph Realtime Services
-    OrderConsumer[Kafka Order Consumer]:::be
-    SignalR[SignalR WebSocket Service]:::be
-end
+    %% --- 3. Define The Data Flow ---
+    
+    %% Customer places an order
+    Customer -- "1. Places Order" --> WebApp
+    WebApp -- "2. CreateOrder (GraphQL Mutation)" --> GraphQL_API
 
-%% Flows
-Customer -->|Places Order| GraphQL_API
-GraphQL_API -->|Write Order| DB
-GraphQL_API --> EventPublisher
-EventPublisher -->|Publish Event| Kafka
+    %% Backend processes the order in two parallel steps
+    GraphQL_API -- "3a. Writes to Database" --> DB
+    GraphQL_API -- "3b. Publishes Message" --> Kafka
 
-Kafka --> OrderConsumer
-OrderConsumer --> SignalR
-SignalR -->|Push New Order| Seller
+    %% Real-time update flow to the Admin
+    Kafka -- "4. Consumes Event" --> OrderConsumer
+    OrderConsumer -- "5. Triggers Notification" --> RealtimeService
+    RealtimeService -- "6. Pushes (SignalR)" --> AdminDashboard
+    AdminDashboard -- "7. Displays New Order" --> Seller
+    
+    %% Standard data flow for the Admin (non-real-time)
+    Seller -- "Views Dashboard" --> AdminDashboard
+    AdminDashboard -- "Fetches Data (GraphQL Query)" --> GraphQL_API
