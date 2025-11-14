@@ -1,10 +1,44 @@
-```mermaid
+%% Your E-commerce System Architecture
+
 graph TD
-    A[React (Customer FE)] --> B[GraphQL API Gateway (.NET)]
-    B --> C[Event Publisher]
-    C --> D[Kafka Topic: order.placed.evt]
-    D --> E[Order Service (writes to DB)]
-    D --> F[Seller Dashboard Service (Kafka consumer)]
-    D --> G[Notification Service (SignalR/WebSocket)]
-    D --> H[Admin Analytics Service (BI / Elastic / Data Lake)]
-```
+    
+    %% --- Define Styles ---
+    classDef user fill:#f9f,stroke:#333,stroke-width:2px
+    classDef frontend fill:#ccf,stroke:#333,stroke-width:2px
+    classDef backend fill:#cfc,stroke:#333,stroke-width:2px
+    classDef data fill:#f80,stroke:#333,stroke-width:2px
+
+    %% --- Actors ---
+    User[fa:fa-user Customer]:::user
+    Admin[fa:fa-user-shield Seller/Admin]:::user
+
+    subgraph Frontend Applications
+        direction LR
+        WebApp[React E-commerce Site]:::frontend
+        AdminDashboard[React Admin Dashboard]:::frontend
+    end
+
+    subgraph Backend API Layer
+        direction TB
+        GraphQL_API[fa:fa-server C# .NET API (GraphQL)]:::backend
+        WebSocket_Service[fa:fa-plug Real-time Service]:::backend
+    end
+
+    subgraph Data & Messaging
+        direction LR
+        DB[fa:fa-database SQL Server (EcomUsers DB)]:::data
+        Kafka[fa:fa-random Apache Kafka]:::data
+    end
+
+    %% --- Define Data Flows ---
+    User -- Uses --> WebApp
+    Admin -- Uses --> AdminDashboard
+
+    WebApp -- HTTP/GraphQL Requests --> GraphQL_API
+    AdminDashboard -- HTTP/GraphQL Requests --> GraphQL_API
+    
+    GraphQL_API -- Reads/Writes (Users, Products) --> DB
+    GraphQL_API -- Publishes 'OrderCreated' Event --> Kafka
+
+    Kafka -- Consumes 'OrderCreated' Event --> WebSocket_Service
+    WebSocket_Service -- Pushes Real-time Update --> AdminDashboard
