@@ -1,9 +1,13 @@
-mutation AddUser($input: UserModelInput!) {
-  addUsers(userInput: $input) {
+mutation AddEcomUser($EcomUser: EcomUserInput!) {
+  AddEcomUsersAsync(userInput: $EcomUser) {
+  success
+  message
+  data
+  {
     email
     firstName
     lastName
-    createdAt
-    updatedAt
+    addressId
+  }
   }
 }

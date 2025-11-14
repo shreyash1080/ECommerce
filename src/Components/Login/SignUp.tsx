@@ -4,8 +4,8 @@ import * as Yup from "yup";
 import styles from "../../CSS/Login.module.css";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import { useAddUserMutation } from "../../Graphql/Generated/addUserMutation.generated";
 import { useNavigate } from "react-router-dom";
+import { useAddEcomUserMutation } from "../../Graphql/Generated/addUserMutation.generated";
 
 
 const SignUp: FC = () => {
@@ -34,7 +34,7 @@ const SignUp: FC = () => {
   };
   const navigate = useNavigate();
 
-  const [addUserDetails] = useAddUserMutation({
+  const [addUserDetails] = useAddEcomUserMutation({
     onCompleted: () => {
       toast.success("User Added successfully, Please login to continue.");
       navigate("/login");
@@ -51,11 +51,13 @@ const SignUp: FC = () => {
       onSubmit={(values) => {
         addUserDetails({
           variables: {
-           input:{
-             email: values.emailId,
+           EcomUser:{
+              email: values.emailId,
               firstName: values.firstName,
               lastName: values.lastName,
               password: values.password,
+              phoneNumber: "",
+              role: "Customer"
            }
           },
         },);

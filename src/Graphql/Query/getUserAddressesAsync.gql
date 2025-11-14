@@ -1,0 +1,22 @@
+query GetUserAddressesAsync($UserId : Long!)
+{
+  GetUserAddressesAsync(userId: $UserId)
+  {
+    success
+    message
+    data {
+     addressId
+      firstName
+      lastName
+      email
+      phone
+      addressLine1
+      addressLine2
+      city
+      state
+      postalCode
+      country
+
+    }
+  }
+}

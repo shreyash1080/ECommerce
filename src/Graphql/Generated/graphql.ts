@@ -15,6 +15,7 @@ export type Scalars = {
   Byte: { input: any; output: any; }
   DateTime: { input: any; output: any; }
   Decimal: { input: any; output: any; }
+  Long: { input: any; output: any; }
   Upload: { input: any; output: any; }
 };
 
@@ -53,6 +54,52 @@ export type AddProductInput = {
   userId?: InputMaybe<Scalars['Int']['input']>;
 };
 
+export type AddressInput = {
+  /** Primary address line. */
+  addressLine1: Scalars['String']['input'];
+  /** Secondary address line (optional). */
+  addressLine2?: InputMaybe<Scalars['String']['input']>;
+  /** City of the address. */
+  city: Scalars['String']['input'];
+  /** The email address of the user. */
+  email: Scalars['String']['input'];
+  /** The first name of the user. */
+  firstName: Scalars['String']['input'];
+  /** The last name of the user. */
+  lastName: Scalars['String']['input'];
+  /** The phone number of the user. */
+  phone: Scalars['String']['input'];
+  /** Postal code. */
+  postalCode: Scalars['String']['input'];
+  /** State of the address. */
+  state: Scalars['String']['input'];
+  /** The ID of the user associated with this address. */
+  userId: Scalars['ID']['input'];
+};
+
+export type AddressModel = {
+  __typename?: 'AddressModel';
+  addressId: Scalars['Long']['output'];
+  addressLine1: Scalars['String']['output'];
+  addressLine2?: Maybe<Scalars['String']['output']>;
+  city: Scalars['String']['output'];
+  country?: Maybe<Scalars['String']['output']>;
+  email: Scalars['String']['output'];
+  firstName: Scalars['String']['output'];
+  lastName: Scalars['String']['output'];
+  phone: Scalars['String']['output'];
+  postalCode: Scalars['String']['output'];
+  state: Scalars['String']['output'];
+  userId: Scalars['Long']['output'];
+};
+
+export type AddressTypeModel = {
+  __typename?: 'AddressTypeModel';
+  addressTypeId: Scalars['Byte']['output'];
+  name: Scalars['String']['output'];
+  orderAddresses: Array<OrderAddressModel>;
+};
+
 /** Defines when a policy shall be executed. */
 export enum ApplyPolicy {
   /** After the resolver was executed. */
@@ -62,6 +109,11 @@ export enum ApplyPolicy {
   /** The policy is applied in the validation step before the execution. */
   Validation = 'VALIDATION'
 }
+
+export type AvailableOffersInput = {
+  /** The Product ID to fetch offers for */
+  productId: Scalars['Int']['input'];
+};
 
 export type AvailableOffersModel = {
   __typename?: 'AvailableOffersModel';
@@ -98,6 +150,22 @@ export type EcomAdminPromotionalContentModel = {
   promotionalType: Scalars['String']['output'];
 };
 
+export type EcomProductInput = {
+  /** Catogory Of image */
+  category: Scalars['String']['input'];
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  discount?: InputMaybe<Scalars['Decimal']['input']>;
+  id?: InputMaybe<Scalars['Int']['input']>;
+  isAvailable: Scalars['Boolean']['input'];
+  name: Scalars['String']['input'];
+  price: Scalars['Decimal']['input'];
+  productImages?: InputMaybe<Array<GetProductImageModelInput>>;
+  skuID: Scalars['String']['input'];
+  stock: Scalars['Int']['input'];
+  supplier: Scalars['String']['input'];
+};
+
 export type EcomProductModel = {
   __typename?: 'EcomProductModel';
   category?: Maybe<Scalars['String']['output']>;
@@ -114,6 +182,20 @@ export type EcomProductModel = {
   supplier: Scalars['String']['output'];
 };
 
+export type EcomUserInput = {
+  /** The email address of the user. */
+  email: Scalars['String']['input'];
+  /** The first name of the user. */
+  firstName: Scalars['String']['input'];
+  /** The last name of the user. */
+  lastName: Scalars['String']['input'];
+  /** The password for the user account. */
+  password: Scalars['String']['input'];
+  /** The phone number of the user. */
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  role?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type GetProductImageModel = {
   __typename?: 'GetProductImageModel';
   id?: Maybe<Scalars['Int']['output']>;
@@ -122,13 +204,38 @@ export type GetProductImageModel = {
   productId?: Maybe<Scalars['Int']['output']>;
 };
 
+export type GetProductImageModelInput = {
+  id?: InputMaybe<Scalars['Int']['input']>;
+  imageData?: InputMaybe<Scalars['String']['input']>;
+  mimeType?: InputMaybe<Scalars['String']['input']>;
+  productId?: InputMaybe<Scalars['Int']['input']>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
+  AddAdminDashUsersAsync: ServiceResponseOfResponseUserModel;
+  AddEcomUsersAsync: ServiceResponseOfResponseUserModel;
+  addAddress: ServiceResponseOfAddressModel;
   addProduct: ServiceResponseOfProductModel;
-  addUsers: QlResponseUserModel;
+  createOrder: ServiceResponseOfOrderModel;
   deleteProduct: ServiceResponseOfString;
   updateProduct: ServiceResponseOfUpdateProductModel;
   uploadProductImage: ServiceResponseOfProductImage;
+};
+
+
+export type MutationAddAdminDashUsersAsyncArgs = {
+  userInput: EcomUserInput;
+};
+
+
+export type MutationAddEcomUsersAsyncArgs = {
+  userInput: EcomUserInput;
+};
+
+
+export type MutationAddAddressArgs = {
+  address: AddressInput;
 };
 
 
@@ -137,8 +244,8 @@ export type MutationAddProductArgs = {
 };
 
 
-export type MutationAddUsersArgs = {
-  userInput: UserModelInput;
+export type MutationCreateOrderArgs = {
+  orderInput: OrderInput;
 };
 
 
@@ -155,6 +262,143 @@ export type MutationUpdateProductArgs = {
 export type MutationUploadProductImageArgs = {
   file: Scalars['Upload']['input'];
   productId: Scalars['Int']['input'];
+};
+
+export type OrderAddressInput = {
+  addressLine1: Scalars['String']['input'];
+  addressLine2?: InputMaybe<Scalars['String']['input']>;
+  addressTypeId: Scalars['Byte']['input'];
+  city: Scalars['String']['input'];
+  country: Scalars['String']['input'];
+  email: Scalars['String']['input'];
+  firstName: Scalars['String']['input'];
+  lastName: Scalars['String']['input'];
+  phone: Scalars['String']['input'];
+  postalCode: Scalars['String']['input'];
+  state: Scalars['String']['input'];
+  userAddressId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type OrderAddressModel = {
+  __typename?: 'OrderAddressModel';
+  addressId: Scalars['Long']['output'];
+  addressLine1: Scalars['String']['output'];
+  addressLine2?: Maybe<Scalars['String']['output']>;
+  addressType: AddressTypeModel;
+  addressTypeId: Scalars['Byte']['output'];
+  city: Scalars['String']['output'];
+  country: Scalars['String']['output'];
+  email: Scalars['String']['output'];
+  firstName: Scalars['String']['output'];
+  lastName: Scalars['String']['output'];
+  order: OrderModel;
+  orderId: Scalars['Long']['output'];
+  phone: Scalars['String']['output'];
+  postalCode: Scalars['String']['output'];
+  state: Scalars['String']['output'];
+  userAddressId?: Maybe<Scalars['Long']['output']>;
+};
+
+export type OrderInput = {
+  customerId: Scalars['ID']['input'];
+  notes?: InputMaybe<Scalars['String']['input']>;
+  orderAddresses: Array<OrderAddressInput>;
+  orderItems: Array<OrderItemInput>;
+  shippingAmount: Scalars['Decimal']['input'];
+  shippingMethod?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type OrderItemInput = {
+  discountAmount?: InputMaybe<Scalars['Decimal']['input']>;
+  productId: Scalars['ID']['input'];
+  quantity: Scalars['Int']['input'];
+  taxAmount?: InputMaybe<Scalars['Decimal']['input']>;
+  unitPrice: Scalars['Decimal']['input'];
+  variantId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type OrderItemModel = {
+  __typename?: 'OrderItemModel';
+  discountAmount: Scalars['Decimal']['output'];
+  order: OrderModel;
+  orderId: Scalars['Long']['output'];
+  orderItemId: Scalars['Long']['output'];
+  productId: Scalars['Long']['output'];
+  quantity: Scalars['Int']['output'];
+  taxAmount: Scalars['Decimal']['output'];
+  unitPrice: Scalars['Decimal']['output'];
+  variantId?: Maybe<Scalars['Long']['output']>;
+};
+
+export type OrderModel = {
+  __typename?: 'OrderModel';
+  customerId: Scalars['Long']['output'];
+  notes?: Maybe<Scalars['String']['output']>;
+  orderAddresses: Array<OrderAddressModel>;
+  orderDate: Scalars['DateTime']['output'];
+  orderId: Scalars['Long']['output'];
+  orderItems: Array<OrderItemModel>;
+  orderPayments: Array<OrderPaymentModel>;
+  orderStatus: OrderStatusTypeModel;
+  orderStatusHistories: Array<OrderStatusHistoryModel>;
+  orderStatusId: Scalars['Byte']['output'];
+  paymentMethod: PaymentMethodTypeModel;
+  paymentMethodId: Scalars['Byte']['output'];
+  paymentStatus: PaymentStatusTypeModel;
+  paymentStatusId: Scalars['Byte']['output'];
+  shippingAmount: Scalars['Decimal']['output'];
+  shippingMethod?: Maybe<Scalars['String']['output']>;
+  trackingNumber?: Maybe<Scalars['String']['output']>;
+};
+
+export type OrderPaymentModel = {
+  __typename?: 'OrderPaymentModel';
+  amount: Scalars['Decimal']['output'];
+  currency: Scalars['String']['output'];
+  order: OrderModel;
+  orderId: Scalars['Long']['output'];
+  paymentDate: Scalars['DateTime']['output'];
+  paymentGateway: Scalars['String']['output'];
+  paymentId: Scalars['Long']['output'];
+  paymentMethodDetails?: Maybe<Scalars['String']['output']>;
+  paymentStatus: PaymentStatusTypeModel;
+  paymentStatusId: Scalars['Byte']['output'];
+  transactionId: Scalars['String']['output'];
+};
+
+export type OrderStatusHistoryModel = {
+  __typename?: 'OrderStatusHistoryModel';
+  changedBy: Scalars['String']['output'];
+  historyId: Scalars['Long']['output'];
+  notes?: Maybe<Scalars['String']['output']>;
+  order: OrderModel;
+  orderId: Scalars['Long']['output'];
+  orderStatus: OrderStatusTypeModel;
+  orderStatusId: Scalars['Byte']['output'];
+  statusDate: Scalars['DateTime']['output'];
+};
+
+export type OrderStatusTypeModel = {
+  __typename?: 'OrderStatusTypeModel';
+  name: Scalars['String']['output'];
+  orderStatusHistories: Array<OrderStatusHistoryModel>;
+  orderStatusId: Scalars['Byte']['output'];
+  orders: Array<OrderModel>;
+};
+
+export type PaymentMethodTypeModel = {
+  __typename?: 'PaymentMethodTypeModel';
+  name: Scalars['String']['output'];
+  orders: Array<OrderModel>;
+  paymentMethodId: Scalars['Byte']['output'];
+};
+
+export type PaymentStatusTypeModel = {
+  __typename?: 'PaymentStatusTypeModel';
+  name: Scalars['String']['output'];
+  orderPayments: Array<OrderPaymentModel>;
+  orders: Array<OrderModel>;
+  paymentStatusId: Scalars['Byte']['output'];
 };
 
 export type Product = {
@@ -203,24 +447,23 @@ export type ProductModel = {
   userId: Scalars['Int']['output'];
 };
 
-export type QlResponseUserModel = {
-  __typename?: 'QLResponseUserModel';
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  email: Scalars['String']['output'];
-  firstName?: Maybe<Scalars['String']['output']>;
-  lastName?: Maybe<Scalars['String']['output']>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
-};
-
 export type Query = {
   __typename?: 'Query';
+  GetAdminDashUserLoginAsync: Scalars['String']['output'];
   GetAvailableOffers: ServiceResponseOfListOfAvailableOffersModel;
   GetEcomAdminPromotionalContentsAsync: ServiceResponseOfListOfEcomAdminPromotionalContentModel;
   GetEcomProductByIdAsync: ServiceResponseOfEcomProductModel;
   GetEcomProductsAsync: ServiceResponseOfListOfEcomProductModel;
   GetProductsAsync: Array<ProductModel>;
   GetSearchProductAsync: ServiceResponseOfListOfSearchProductModel;
+  GetUserAddressesAsync: ServiceResponseOfListOfAddressModel;
   GetUserLoginAsync: Scalars['String']['output'];
+};
+
+
+export type QueryGetAdminDashUserLoginAsyncArgs = {
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
 };
 
 
@@ -255,9 +498,22 @@ export type QueryGetSearchProductAsyncArgs = {
 };
 
 
+export type QueryGetUserAddressesAsyncArgs = {
+  userId: Scalars['Long']['input'];
+};
+
+
 export type QueryGetUserLoginAsyncArgs = {
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
+};
+
+export type ResponseUserModel = {
+  __typename?: 'ResponseUserModel';
+  addressId?: Maybe<Scalars['Long']['output']>;
+  email: Scalars['String']['output'];
+  firstName?: Maybe<Scalars['String']['output']>;
+  lastName?: Maybe<Scalars['String']['output']>;
 };
 
 export type SearchProductModel = {
@@ -269,9 +525,23 @@ export type SearchProductModel = {
   rank: Scalars['Int']['output'];
 };
 
+export type ServiceResponseOfAddressModel = {
+  __typename?: 'ServiceResponseOfAddressModel';
+  data?: Maybe<AddressModel>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
 export type ServiceResponseOfEcomProductModel = {
   __typename?: 'ServiceResponseOfEcomProductModel';
   data?: Maybe<EcomProductModel>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfListOfAddressModel = {
+  __typename?: 'ServiceResponseOfListOfAddressModel';
+  data?: Maybe<Array<Maybe<AddressModel>>>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };
@@ -304,6 +574,13 @@ export type ServiceResponseOfListOfSearchProductModel = {
   success: Scalars['Boolean']['output'];
 };
 
+export type ServiceResponseOfOrderModel = {
+  __typename?: 'ServiceResponseOfOrderModel';
+  data?: Maybe<OrderModel>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
 export type ServiceResponseOfProductImage = {
   __typename?: 'ServiceResponseOfProductImage';
   data?: Maybe<ProductImage>;
@@ -314,6 +591,13 @@ export type ServiceResponseOfProductImage = {
 export type ServiceResponseOfProductModel = {
   __typename?: 'ServiceResponseOfProductModel';
   data?: Maybe<ProductModel>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfResponseUserModel = {
+  __typename?: 'ServiceResponseOfResponseUserModel';
+  data?: Maybe<ResponseUserModel>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };
@@ -347,23 +631,45 @@ export type UpdateProductModel = {
 };
 
 export type UpdateProductModelInput = {
+  /** The category of the product. */
   category?: InputMaybe<Scalars['String']['input']>;
+  /** The description of the product. */
   description?: InputMaybe<Scalars['String']['input']>;
+  /** The discount applied to the product. */
   discount?: InputMaybe<Scalars['Decimal']['input']>;
-  id: Scalars['Int']['input'];
+  /** The ID of the product to update. */
+  id: Scalars['ID']['input'];
+  /** Indicates if the product is available. */
   isAvailable?: InputMaybe<Scalars['Boolean']['input']>;
+  /** The name of the product. */
   name?: InputMaybe<Scalars['String']['input']>;
+  /** The price of the product. */
   price?: InputMaybe<Scalars['Decimal']['input']>;
+  /** The SKU ID of the product. */
   skuID?: InputMaybe<Scalars['String']['input']>;
+  /** The stock quantity of the product. */
   stock?: InputMaybe<Scalars['Int']['input']>;
+  /** The supplier of the product. */
   supplier?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type UserModelInput = {
+  addressId?: InputMaybe<Scalars['Long']['input']>;
+  /** The date and time when the user was created. */
   createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The email address of the user. */
   email: Scalars['String']['input'];
+  /** The first name of the user. */
   firstName?: InputMaybe<Scalars['String']['input']>;
+  isActive: Scalars['Boolean']['input'];
+  /** The last name of the user. */
   lastName?: InputMaybe<Scalars['String']['input']>;
+  /** The password of the user. */
   password: Scalars['String']['input'];
+  /** The Phone Number of the user. */
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  /** For Internal Use. */
+  role?: InputMaybe<Scalars['String']['input']>;
+  /** The date and time when the user was last updated. */
   updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
 };

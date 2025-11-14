@@ -1,0 +1,71 @@
+.Address{
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #333333;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+.inputField{
+    width: 400px;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.itemContainer{
+    display: flex;
+    gap: 10px;
+    margin-left: 20px;
+}
+.submitButton{
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 20px;
+    margin-bottom: 20px;
+}
+.error{
+    color: red;
+    font-size: 12px;
+    margin-top: -10px;
+    margin-bottom: 10px;
+}
+.savedAddress{
+    padding: 10px;
+    border: 1px solid #ddd;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+.name{
+    font-weight: bold;
+    display: flex;
+    flex-direction: row;
+}
+.phone{
+    margin-left: 10px;
+}
+.savedAddress > p{
+    font-size: 14px;
+}
+.title{
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+@media (max-width: 600px) {
+    .addressContainer{
+        
+    }
+    .inputField{
+        width: 100%;
+    }
+    .itemContainer{
+        flex-direction: column;
+    }
+}

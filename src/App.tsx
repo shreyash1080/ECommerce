@@ -1,4 +1,3 @@
-import Carsousle from './Components/Carousle';
 import Navbar from './Components/navbar';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
@@ -18,6 +17,7 @@ import ViewProduct from './Product/ViewProduct';
 import ViewCart from './Product/Cart';
 import { persistor } from './ReduxStore/store';
 import CheckoutPage from './Product/Checkout';
+import ProfileScreen from './Product/Profile';
 function App() {
   return (
     <ApolloProvider client={apolloClient}>
@@ -77,6 +77,7 @@ function RouteWithNavBar() {
           <Route path='/viewProduct/:productId' element={<ViewProduct />} />
           <Route path='/Cart' element={<ViewCart />} />
           <Route path='/Checkout' element={ <CheckoutPage />} />
+          <Route path='/Profile' element={<ProfileScreen />} />
         </Route>
       </Routes>
     </>

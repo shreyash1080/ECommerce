@@ -1,0 +1,19 @@
+mutation AddAddress($address: AddressInput!) {
+  addAddress(address : $address) {
+    success
+    message
+    data {
+      addressId
+      firstName
+      lastName
+      email
+      phone
+      addressLine1
+      addressLine2
+      city
+      state
+      postalCode
+      country
+    }
+  }
+}
