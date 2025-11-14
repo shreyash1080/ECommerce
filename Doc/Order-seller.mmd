@@ -1,44 +1,59 @@
-%% Your E-commerce System Architecture
+graph LR
 
-graph TD
-    
-    %% --- Define Styles ---
-    classDef user fill:#f9f,stroke:#333,stroke-width:2px
-    classDef frontend fill:#ccf,stroke:#333,stroke-width:2px
-    classDef backend fill:#cfc,stroke:#333,stroke-width:2px
-    classDef data fill:#f80,stroke:#333,stroke-width:2px
+%% ================================
+%%   STYLE DEFINITIONS
+%% ================================
+classDef user fill:#ffe6ff,stroke:#444,stroke-width:1px
+classDef fe fill:#e0e7ff,stroke:#444,stroke-width:1px
+classDef be fill:#e6ffe6,stroke:#444,stroke-width:1px
+classDef data fill:#ffd8b1,stroke:#444,stroke-width:1px
 
-    %% --- Actors ---
-    User[Customer]:::user
-    Admin[Seller/Admin]:::user
+%% ================================
+%%   ACTORS
+%% ================================
+Customer[Customer\n(React E-commerce Site)]:::fe
+Seller[Seller / Admin\n(Admin Dashboard)]:::fe
 
-    subgraph FrontendApplications
-        direction LR
-        WebApp[React E-commerce Site]:::frontend
-        AdminDashboard[React Admin Dashboard]:::frontend
-    end
+%% ================================
+%%   BACKEND
+%% ================================
+subgraph API[Backend – CSharp .NET]
+    direction TB
+    GraphQL_API[CreateOrder\nGraphQL Mutation]:::be
+    EventPublisher[OrderCreated Event\nPublisher]:::be
+end
 
-    subgraph BackendAPILayer
-        direction TB
-        GraphQL_API[CSharp .NET API GraphQL]:::backend
-        WebSocket_Service[Real-time Service]:::backend
-    end
+%% ================================
+%%   DATA + STREAM
+%% ================================
+subgraph INFRA[Data & Messaging]
+    direction LR
+    DB[(SQL Server\nOrders / Users DB)]:::data
+    Kafka[(Kafka Topic:\norder.placed.evt)]:::data
+end
 
-    subgraph DataAndMessaging
-        direction LR
-        DB[SQL Server EcomUsers DB]:::data
-        Kafka[Apache Kafka]:::data
-    end
+%% ================================
+%%   REALTIME NOTIFIER
+%% ================================
+subgraph Realtime[Real-Time Layer]
+    direction TB
+    OrderConsumer[Order Consumer\n(Kafka → Service)]:::be
+    SignalR[SignalR / WebSocket\nPush Updates]:::be
+end
 
-    %% --- Define Data Flows ---
-    User --> WebApp
-    Admin --> AdminDashboard
+%% ================================
+%%   FRONTEND FLOWS
+%% ================================
+Customer -->|Places Order\nvia GraphQL| GraphQL_API
+Seller --> SignalR
 
-    WebApp -->|HTTP/GraphQL| GraphQL_API
-    AdminDashboard -->|HTTP/GraphQL| GraphQL_API
-    
-    GraphQL_API -->|Reads/Writes Users & Products| DB
-    GraphQL_API -->|Publishes OrderCreated| Kafka
+%% ================================
+%%   BACKEND FLOWS
+%% ================================
+GraphQL_API -->|Write Order| DB
+GraphQL_API --> EventPublisher
+EventPublisher -->|Publish\nOrderCreated| Kafka
 
-    Kafka -->|OrderCreated Event| WebSocket_Service
-    WebSocket_Service -->|Real-time Update| AdminDashboard
+Kafka --> OrderConsumer
+OrderConsumer --> SignalR
+SignalR -->|New Order Alert| Seller
