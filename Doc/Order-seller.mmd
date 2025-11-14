@@ -1,59 +1,39 @@
 graph LR
 
-%% ================================
-%%   STYLE DEFINITIONS
-%% ================================
+%% Styles
 classDef user fill:#ffe6ff,stroke:#444,stroke-width:1px
 classDef fe fill:#e0e7ff,stroke:#444,stroke-width:1px
 classDef be fill:#e6ffe6,stroke:#444,stroke-width:1px
 classDef data fill:#ffd8b1,stroke:#444,stroke-width:1px
 
-%% ================================
-%%   ACTORS
-%% ================================
-Customer[Customer\n(React E-commerce Site)]:::fe
-Seller[Seller / Admin\n(Admin Dashboard)]:::fe
+%% Frontend
+Customer[Customer React App]:::fe
+Seller[Seller Admin Dashboard]:::fe
 
-%% ================================
-%%   BACKEND
-%% ================================
-subgraph API[Backend – CSharp .NET]
-    direction TB
-    GraphQL_API[CreateOrder\nGraphQL Mutation]:::be
-    EventPublisher[OrderCreated Event\nPublisher]:::be
+%% Backend Layer
+subgraph Backend .NET
+    GraphQL_API[GraphQL API - CreateOrder]:::be
+    EventPublisher[OrderCreated Event Publisher]:::be
 end
 
-%% ================================
-%%   DATA + STREAM
-%% ================================
-subgraph INFRA[Data & Messaging]
-    direction LR
-    DB[(SQL Server\nOrders / Users DB)]:::data
-    Kafka[(Kafka Topic:\norder.placed.evt)]:::data
+%% Infra
+subgraph Infra
+    DB[(SQL Server Database)]:::data
+    Kafka[(Kafka Topic: order.placed.evt)]:::data
 end
 
-%% ================================
-%%   REALTIME NOTIFIER
-%% ================================
-subgraph Realtime[Real-Time Layer]
-    direction TB
-    OrderConsumer[Order Consumer\n(Kafka → Service)]:::be
-    SignalR[SignalR / WebSocket\nPush Updates]:::be
+%% Real-time
+subgraph Realtime Services
+    OrderConsumer[Kafka Order Consumer]:::be
+    SignalR[SignalR WebSocket Service]:::be
 end
 
-%% ================================
-%%   FRONTEND FLOWS
-%% ================================
-Customer -->|Places Order\nvia GraphQL| GraphQL_API
-Seller --> SignalR
-
-%% ================================
-%%   BACKEND FLOWS
-%% ================================
+%% Flows
+Customer -->|Places Order| GraphQL_API
 GraphQL_API -->|Write Order| DB
 GraphQL_API --> EventPublisher
-EventPublisher -->|Publish\nOrderCreated| Kafka
+EventPublisher -->|Publish Event| Kafka
 
 Kafka --> OrderConsumer
 OrderConsumer --> SignalR
-SignalR -->|New Order Alert| Seller
+SignalR -->|Push New Order| Seller
