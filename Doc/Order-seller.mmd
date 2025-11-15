@@ -1,4 +1,4 @@
-%% Your E-commerce System Architecture
+%% Your E-commerce System Architecture with Order Outbox & Real-time Seller Updates
 graph TD
     
     %% --- Define Styles ---
@@ -6,38 +6,50 @@ graph TD
     classDef frontend fill:#ccf,stroke:#333,stroke-width:2px
     classDef backend fill:#cfc,stroke:#333,stroke-width:2px
     classDef data fill:#f80,stroke:#333,stroke-width:2px
+    classDef worker fill:#fcf,stroke:#333,stroke-width:2px
 
     %% --- Actors ---
     User[Customer]:::user
     Admin[Seller/Admin]:::user
 
+    %% --- Frontend Applications ---
     subgraph FrontendApplications
         direction LR
         WebApp[React E-commerce Site]:::frontend
-        AdminDashboard[React Admin Dashboard]:::frontend
+        AdminDashboard[React Seller Dashboard]:::frontend
     end
 
+    %% --- Backend API Layer ---
     subgraph BackendAPILayer
         direction TB
-        GraphQL_API[CSharp .NET API GraphQL]:::backend
-        WebSocket_Service[Real-time Service]:::backend
+        GraphQL_API[C# .NET GraphQL API]:::backend
+        WebSocket_Service[SignalR / WebSocket Service]:::backend
     end
 
+    %% --- Data & Messaging ---
     subgraph DataAndMessaging
         direction LR
-        DB[SQL Server EcomUsers DB]:::data
-        Kafka[Apache Kafka]:::data
+        UsersDB[SQL Server Users & Products DB]:::data
+        OrdersDB[SQL Server Orders DB]:::data
+        Outbox[OrderOutbox Table]:::data
+        Kafka[Apache Kafka Topic: OrderCreated]:::data
+        Worker[Background Worker: Publishes Outbox to Kafka]:::worker
     end
 
-    %% --- Define Data Flows ---
+    %% --- Data Flows ---
     User --> WebApp
     Admin --> AdminDashboard
 
     WebApp -->|HTTP/GraphQL| GraphQL_API
     AdminDashboard -->|HTTP/GraphQL| GraphQL_API
     
-    GraphQL_API -->|Reads/Writes Users & Products| DB
-    GraphQL_API -->|Publishes OrderCreated| Kafka
+    GraphQL_API -->|Reads/Writes Users & Products| UsersDB
+    GraphQL_API -->|Add Order & Outbox Entry| OrdersDB
+    GraphQL_API -->|Add Outbox Event| Outbox
+
+    Worker -->|Reads Pending Outbox Events| Outbox
+    Worker -->|Publishes OrderCreated Event| Kafka
+    Worker -->|Marks Outbox Status = Sent| Outbox
 
     Kafka -->|OrderCreated Event| WebSocket_Service
-    WebSocket_Service -->|Real-time Update| AdminDashboard
+    WebSocket_Service -->|Real-time Update via SignalR| AdminDashboard
