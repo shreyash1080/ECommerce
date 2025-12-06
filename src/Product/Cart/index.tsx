@@ -17,6 +17,7 @@ import { AddAddressForm } from "../Profile/AddAddressForm"; // Make sure this pa
 function ViewCart() {
   const navigate = useNavigate();
   const userId = useAuth(); 
+  console.log("userId",userId)
   const cartItems = useSelector(
     (state: RootState) => state.persistedCartReducer.cartReducer.items
   );
@@ -24,17 +25,21 @@ function ViewCart() {
   const [address, setAddress] = useState<AddressFormValues | null>(null);
   const [showPopup, setShowPopup] = useState(false);
 
-  // --- Math Calculations ---
-  const totalAmount = cartItems.reduce(
-    (total, item) => total + (item?.price || 0) * item.quantity,
-    0
-  );
-  const totalDiscount = cartItems.reduce(
-    (total, item) =>
-      total +
-      (((item?.price || 0) * (item.discount || 0)) / 100) * item.quantity,
-    0
-  );
+  const totalAmount = cartItems.reduce((total, item) => {
+    if (item.price !== undefined && item.discount !== undefined) {
+      const discountedPrice = item.price - (item.price * item.discount / 100);
+      return total + discountedPrice * item.quantity;
+    }
+    return total;
+  }, 0); 
+  
+  const totalDiscount = cartItems.reduce((total, item) => {
+    if (item.price !== undefined && item.discount !== undefined) {
+      const discountAmount = (item.price * item.discount) / 100;
+      return total + discountAmount * item.quantity;
+    }
+    return total;
+  }, 0);
   const shiipingAmount = totalAmount > 500 ? 0 : 50;
   const buymoreAmt = cartItems.length > 1 ? 50 : 0;
   const finalSubtotal = totalAmount - totalDiscount - buymoreAmt;
@@ -59,19 +64,15 @@ function ViewCart() {
       UserId: userId,
     },
     fetchPolicy: "network-only",
-    skip: !userId, // Don't run query if user is not logged in
+    skip: !userId, 
   });
 
-  // --- Effects ---
   useEffect(() => {
-    // This effect runs when the query data returns
     if (data?.GetUserAddressesAsync?.data && !address && data.GetUserAddressesAsync.data.length > 0) {
-      // Set the *first* address as the default selected one
       setAddress(data.GetUserAddressesAsync.data[0] as AddressFormValues);
     }
-  }, [data, address]); // Re-run only when data or address changes
+  }, [data, address]); 
 
-  // --- Event Handlers ---
   function handlePlaceOrder(): void {
     if (!userId) {
       toast.error("Please log in to place an order.");
@@ -85,15 +86,15 @@ function ViewCart() {
     createNewOrder({
       variables: {
         orderInput: {
-          customerId: userId.toString(), // Send as number
+          customerId: userId.toString(), 
           orderItems: cartItems.map((item) => {
             const itemPrice = item?.price || 0;
             const itemDiscount = item?.discount || 0;
             const itemDiscountAmount = (itemPrice * itemDiscount) / 100;
-            const itemTax = (itemPrice - itemDiscountAmount) * 0.18; // Item-level tax
+            const itemTax = (itemPrice - itemDiscountAmount) * 0.18;
 
             return {
-              productId: item?.id?.toString() || "", // Send as number
+              productId: item?.id?.toString() || "", 
               quantity: item?.quantity || 0,
               unitPrice: itemPrice,
               discountAmount: itemDiscountAmount,
@@ -105,8 +106,7 @@ function ViewCart() {
           shippingMethod: "Standard",
           orderAddresses: [
             {
-              // Use the address from state
-              addressTypeId: 1, // 1 for "Shipping"
+              addressTypeId: 1,
               firstName: address.firstName,
               lastName: address.lastName,
               email: address.email,
@@ -124,14 +124,12 @@ function ViewCart() {
     });
   }
 
-  // This is passed to the AddAddressForm, which calls it on success
   const handleAddressAdded = (newAddress: AddressFormValues) => {
-    setAddress(newAddress); // Set the new address as the selected one
-    setShowPopup(false); // Close the popup
-    refetch(); // Refetch the address list
+    setAddress(newAddress);
+    setShowPopup(false); 
+    refetch(); 
   };
 
-  // --- Render Functions ---
   const renderAddress = () => {
     if (loading) return <span>Loading address...</span>;
     if (error) return <span className={style.noAddress}>Error loading address</span>;
@@ -145,7 +143,6 @@ function ViewCart() {
     );
   };
 
-  // --- Render JSX ---
   if (cartItems.length === 0) {
     return (
       <div className={style.emptyCart}>

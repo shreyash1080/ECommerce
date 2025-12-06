@@ -1,8 +1,8 @@
 import { combineReducers, configureStore } from '@reduxjs/toolkit';
 import cartReducer from "./cartSlice"; 
-import { persistStore, persistReducer } from 'redux-persist'
+import { persistStore, persistReducer, FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER } from 'redux-persist';
 import storage from 'redux-persist/lib/storage' // defaults to localStorage for web
- 
+
 const persistConfig = {
   key: "root",   // key for storage
   storage,       // storage engine (localStorage in web)
@@ -20,6 +20,13 @@ const persistedCartReducer = persistReducer(persistConfig, rootReducer);
 export const store = configureStore({
   //reducer: { cartReducer},//tell Redux about the cart slice
   reducer: { persistedCartReducer },
+  middleware: (getDefaultMiddleware) =>
+  getDefaultMiddleware({
+    serializableCheck: {
+      // Ignore redux-persist actions that contain non-serializable values
+      ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+    },
+  }),
 });
 // Takes reducers (functions that say how the state changes).
 // Example: cartReducer will say what happens when you "add to cart".

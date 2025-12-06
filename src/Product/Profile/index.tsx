@@ -37,7 +37,9 @@ const ProfileScreen = () => {
         </div>
         <div className={style.ProfileBody}>
           <table>
-            <th>Manage Profile</th>
+            <thead>            <th>Manage Profile</th>
+</thead>
+<tbody>
             <tr onClick={() => handleSectionChange("profile")}>
               <td>Profile</td>
             </tr>
@@ -54,7 +56,8 @@ const ProfileScreen = () => {
             <tr>
               <td>Option 2</td>
             </tr>
-            <iframe src="https://b.example.com" allow="geolocation"></iframe>
+            {/* <iframe src="https://b.example.com" allow="geolocation"></iframe> */}
+            </tbody>
           </table>
         </div>
       </div>
