@@ -23,15 +23,9 @@ function CartItem({ cartItems }: any) {
         />
         <div>
           <div className={style.quantityControl}>
-            <button onClick={() => dispatch(decreaseQuantity(cartItems.id))}>
-              -
-            </button>
+            <button onClick={() => dispatch(decreaseQuantity(cartItems.id))}>-</button>
             <span>{cartItems.quantity}</span>
-            <button
-              onClick={() => dispatch(addToCart({ ...cartItems, quantity: 1 }))}
-            >
-              +
-            </button>
+            <button onClick={() => dispatch(addToCart({ ...cartItems, quantity: 1 }))}>+</button>
           </div>
         </div>
       </div>

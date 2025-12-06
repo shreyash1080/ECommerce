@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 import style from "../../CSS/Cart.module.css";
 import CartItem from "./CartItem";
 import type { AppDispatch, RootState } from "../../ReduxStore/store";

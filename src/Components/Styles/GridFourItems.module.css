@@ -1,6 +1,6 @@
 
 .Container{
-    width: 440px;
+    max-width: 440px;
     height: 600px;
     display: flex;
     flex-direction: column;
@@ -30,4 +30,22 @@
 .content{
     display: flex;
     flex-direction: column;
+}
+
+@media screen and (max-width: 768px) {
+    .Container{
+        margin-right: 10px;
+        height: 500px;
+    }
+    .subGrid {
+        width: 120px;
+        height: 120px;
+        background-color: brown;
+    }
+    .subGrid>img{
+        width: 120px;
+        height: 120px;
+        margin-left: 0px;
+    }
+
 }

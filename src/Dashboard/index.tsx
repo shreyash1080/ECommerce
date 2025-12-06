@@ -64,7 +64,7 @@ carouselConfigurations.length != 0 && (
     })
 )}
         <br />
-       <div className={style.dashboard} style={{display:'flex',flexDirection:'row',}}>
+       <div className={style.dashboard}>
        <GridFourItems 
         displayLocation="1SpecialOffer"
         />

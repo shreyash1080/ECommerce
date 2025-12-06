@@ -44,23 +44,31 @@
   }
   /* --- RESPONSIVE FIX FOR ZOOM --- */
 
-/* On medium screens (and when zoomed in), make the buttons smaller.
-  This media query will trigger when the browser window is less than 992px wide.
-*/
+
 @media (max-width: 992px) {
   .buttoncarousel {
     width: 35px;
     height: 70px;
     font-size: 18px;
   }
+  .carousel-inner{
+    height: 80px;
+  }
+  .carousel .carousel-item > img{
+    height: 80px;
+  }
 }
 
-/* On small screens (like mobile phones), hide the buttons completely.
-  Users can swipe to navigate, so the buttons are not needed.
-*/
+
 @media (max-width: 576px) {
   .buttoncarousel {
     display: none;
+  }
+  .carousel-inner{
+    height: 80px;
+  }
+  .carousel .carousel-item > img{
+    height: 80px;
   }
 }
   

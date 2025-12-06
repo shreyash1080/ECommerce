@@ -15,7 +15,6 @@ const Carsousle: React.FC<CarsousleProps> = ({ id }) => {
       data-bs-ride="carousel"
       data-bs-interval="2000"
     >
-      {/* Indicators */}
       <div className="carousel-indicators">
         <button
           type="button"

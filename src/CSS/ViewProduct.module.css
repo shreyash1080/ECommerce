@@ -1,6 +1,6 @@
 .viewProduct {
     display: grid;
-    grid-template-columns:110px 500px 1fr; /* left fixed, right expands */
+    grid-template-columns:110px 500px 1fr; 
     height: 100vh;
     margin-top: 20px;
     background-color: #ffffff;
@@ -46,7 +46,7 @@
     background-color: #ffffff;
   }
   .viewProductImage {
-    flex: 1; /* image area grows as much as possible */
+    flex: 1; 
     display: flex;
     align-items: center;
     justify-content: center;
@@ -68,7 +68,7 @@
   .addButton {
     display: flex;
     gap: 10px;
-    margin-top: 20px; /* pushes it to the bottom */
+    margin-top: 20px; 
     padding-top: 15px;
   }
   
@@ -142,4 +142,53 @@ background-color: rgb(219, 172, 42);
   align-items: center;
   gap: 25px;
   margin: 10px 0;
+}
+@media (max-width: 768px) {
+
+  .viewProduct {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 20px;
+    background-color: #fafafa;
+    overflow-y: auto;
+  }
+
+  /* Thumbnails */
+  .viewImagesThumnail {
+   display: none;
+  }
+
+
+  .viewProductImage{
+    max-height: 500px;
+    padding: 20px;
+  }
+  .addButton{
+    position: fixed;
+    bottom:5px;
+    font-size: 8px;
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #ccc;
+  }
+  .buyNowProductButton{
+    margin-right: 20px;
+  }
+  .addButton > img{
+    width: 15px;
+  }
+   .addButton > button {
+    width: fit-content;
+    width: 150px;
+    font-size: 14px;
+  }
+  .viewProductRightDetails :is(h1, h3,.specialPrice){
+    font-size: 16px;
+    text-align: left;
+  }
+  .priceDetails :is(h2, h3)
+  {
+    font-size: 20px;
+  }
 }
