@@ -1,0 +1,6 @@
+/* Mobile screens */
+@media (max-width: 768px) {
+    .flex-layout {
+      flex-direction: column;
+    }
+  }

@@ -3,7 +3,7 @@ import ProductCarsousle from "../Components/ProductCarsousle";
 import React, { useState, useEffect } from 'react';
 import Papa from 'papaparse';
 import GridFourItems from "../Components/GridFourItems";
-
+import style from '../CSS/Dashboard.module.css'
 export const Dashboard = () => {
    const  GOOGLE_SHEET_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRi_N7CNAJHfWBMoxtTXJQZRYPGlfHmMs_z7Vw4Yg2M0EJaFMbz5aow974E507Kwa_fKEWnPutEqxit/pub?output=csv"
     
@@ -64,7 +64,7 @@ carouselConfigurations.length != 0 && (
     })
 )}
         <br />
-       <div style={{display:'flex',flexDirection:'row'}}>
+       <div className={style.dashboard} style={{display:'flex',flexDirection:'row',}}>
        <GridFourItems 
         displayLocation="1SpecialOffer"
         />
