@@ -3,14 +3,14 @@
     z-index: 1;
     display: grid;
     grid-template-columns: 275px 1fr;
-    grid-template-rows: 1fr;   /* ensures it stretches full height */
-    height: 100vh;             /* take full viewport height */
+    grid-template-rows: 1fr;  
+    height: 100vh;            
     gap: 10px;
     border: none;
 }
 .productDetailPage > :first-child {
-    border-right: 0px solid #ccc; /* light gray border */
-    height: 100%; /* make sure it stretches */
+    border-right: 0px solid #ccc; 
+    height: 100%; 
 }
 .productDetailPageFilter{
     background-color: rgb(255, 255, 255);

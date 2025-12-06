@@ -61,14 +61,92 @@ margin-left: 20px;
 margin-left: auto;
   }
   @media (max-width: 600px) {
-.productDetails > h2{
-  font-size: 14px;
-  margin-left: 8px;
-}
-.productDetails > p{
-  font-size: 12px;
-  margin-left: 8px;
-}
 
-    
+    /* Change layout from grid → flex-column on mobile */
+    .cartItemContainer {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      padding: 10px 5px;
+    }
+  
+    /* Reduce image size & remove left margin */
+    .productLeft {
+      margin-left: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  
+    .productLeft img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+    }
+  
+    /* Quantity buttons compact */
+    .quantityControl {
+      margin-top: 40px;
+      display: flex;
+      flex-direction: row;
+   }
+  
+    .quantityControl > button {
+      width: 22px;
+      height: 22px;
+      margin: 4px 4px;
+      text-align: center;
+      padding: 4px;
+    }
+  
+    /* Product content */
+    .productDetails > h2 {
+      font-size: 14px;
+      margin: 0 0 4px 8px;
+      font-weight: 600;
+  
+      /* Truncate text on mobile */
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  
+    .productDetails > p {
+      font-size: 12px;
+      margin-left: 8px;
+  
+      /* Truncate description */
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  
+    /* Pricing block */
+    .priceDetails {
+      gap: 8px;
+      margin-left: 8px;
+      margin-top: 6px;
+    }
+  
+    .priceDetails > h2 {
+      font-size: 16px;
+    }
+  
+    .originalPrice {
+      font-size: 14px;
+    }
+  
+    .discount {
+      font-size: 13px;
+    }
+  
+    /* Delete button smaller */
+    .deleteButton {
+      margin-top: 10px;
+      padding: 6px 12px;
+      font-size: 14px;
+      margin-left: 8px;
+    }
   }

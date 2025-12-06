@@ -20,6 +20,10 @@
     border-radius: 10px;
     margin-left: 30px;
 }
+#billingDetails :is(td)
+{
+    font-size: 16px;
+}
 .address{
     margin-bottom: 10px;
     background-color: rgb(255, 255, 255);
@@ -135,27 +139,79 @@ font-size: 20px;
 }
 
 @media screen and (max-width: 768px) {
-    .cartContainer{
-        grid-template-columns: 1fr;
-    }
-    #billingDetails{
-        margin-left: 0;
-        height: auto;
-    }
+
+    @media screen and (max-width: 768px) {
+        .cartContainer {
+          display: flex;
+          flex-direction: column;
+          padding: 10px;
+          height: auto; 
+          width: 100%;
+          margin-bottom: 80px; 
+        }
+      
+        .cartItems {
+          width: 100%;
+          max-height: none; 
+          overflow-y: visible; 
+          margin-bottom: 20px;
+        }
+      
+        .address {
+          flex-direction: column; 
+          align-items: flex-start;
+          gap: 10px;
+        }
+        
+        .AddAddressBtn {
+          width: 100%; 
+        }
+      
+        #billingDetails {
+          margin-left: 0; 
+          width: 100%;
+          height: auto; 
+          margin-bottom: 20px;
+        }
+      
+        .placeOrder {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 12px 16px; /* Comfortable padding */
+            background-color: #fff;
+            border-top: 1px solid #e0e0e0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            
+            /* Layout: Price on Left, Button on Right */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+          }
+        
+          /* The Total Amount text inside the sticky bar (Optional, if you show it) */
+          .stickyTotal {
+            display: flex;
+            flex-direction: column;
+          }
+        
+          .placeOrderBtn {
+            width: 100%; /* Force full width if alone, or adjust if price is shown */
+            max-width: 100%;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 4px; /* Slightly rounded */
+            background-color: #fb641b; /* Flipkart Orange */
+          }
+      
+        .footer {
+          text-align: center;
+          font-size: 12px;
+          margin-bottom: 100px; 
+        }
+      }
+  }
+  
     
-    .AddAddressBtn {
-        padding: 8px 12px;
-        font-size: 14px;
-        margin-left: 0px;
-    }
-    .address{
-        flex-direction: column;
- align-items: flex-end;
-        gap: 10px;
-    }
-    .AddAddressBtn{
-
-
-    align-items: flex-end;
-}
-}
