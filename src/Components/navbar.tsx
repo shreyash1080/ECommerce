@@ -64,7 +64,7 @@ const { data, error, loading } = useGetSearchResultQuery({
          }
           setSearchTerm(""); // clear search
         }}>
-          {item?.name}
+         <img src={ `data:${item?.mimeType};base64,${item?.imageData}`} alt={item?.name || "Product Image"} width={24} height={24} style={{marginRight: '8px'}}/> {item?.name}
         </li>
       ))}
     </ul>

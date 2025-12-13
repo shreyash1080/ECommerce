@@ -1,0 +1,21 @@
+query GetOrdersForUser($UserId: Long!) {
+  GetOrdersForUser(userId: $UserId) {
+    success
+    message
+    data {
+      orderId
+      orderDate
+      orderStatusId
+      shippingAmount
+      items {
+        productId
+        unitPrice
+        productName
+        description
+        category
+        supplier
+        imageBase64
+      }
+    }
+  }
+}

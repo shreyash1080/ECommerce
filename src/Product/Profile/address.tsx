@@ -7,11 +7,12 @@ import { AddAddressForm } from "./AddAddressForm";
 
 const Address: React.FC = () => {
   const [address, setAddress] = useState<AddressFormValues[]>([]);
-  const userId = useAuth();
+  const user = useAuth();
+  console.log("User in Address Component:", user);
   
   const { data, error, loading, refetch } = useGetUserAddressesAsyncQuery({
     variables: {
-      UserId: userId,
+      UserId: Number(user?.user_id),
     },
     fetchPolicy: "network-only",
   });
