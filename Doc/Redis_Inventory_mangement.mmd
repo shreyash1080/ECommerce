@@ -1,0 +1,85 @@
+graph TD
+
+    %% ================= STYLES =================
+    classDef user fill:#f9f,stroke:#333,stroke-width:2px
+    classDef frontend fill:#ccf,stroke:#333,stroke-width:2px
+    classDef backend fill:#cfc,stroke:#333,stroke-width:2px
+    classDef cache fill:#ffcc99,stroke:#333,stroke-width:2px
+    classDef data fill:#f80,stroke:#333,stroke-width:2px
+    classDef worker fill:#fcf,stroke:#333,stroke-width:2px
+    classDef messaging fill:#ffd966,stroke:#333,stroke-width:2px
+
+    %% ================= USERS =================
+    Customer[Customer]:::user
+    Seller[Seller/Admin]:::user
+
+    %% ================= FRONTEND =================
+    subgraph Frontend
+        WebApp[React E-commerce Web App]:::frontend
+        SellerDashboard[React Seller Dashboard]:::frontend
+    end
+
+    %% ================= API =================
+    subgraph Backend_API
+        OrderAPI[.NET GraphQL / Order API]:::backend
+        SignalRHub[SignalR Hub]:::backend
+    end
+
+    %% ================= INVENTORY =================
+    subgraph Redis_Inventory_Layer
+        Redis[(Redis Cache)]:::cache
+        RedLock[RedLock.NET<br/>Distributed Lock]:::cache
+    end
+
+    %% ================= DATABASE =================
+    subgraph Databases
+        ProductsDB[(SQL Server<br/>Products DB)]:::data
+        OrdersDB[(SQL Server<br/>Orders DB)]:::data
+        OutboxDB[(Order Outbox Table)]:::data
+    end
+
+    %% ================= MESSAGING =================
+    subgraph Messaging
+        Kafka[(Kafka Topic<br/>OrderCreated)]:::messaging
+    end
+
+    %% ================= BACKGROUND SERVICES =================
+    subgraph Background_Services
+        OutboxWorker[Outbox Publisher Service]:::worker
+        OrderConsumer[Order Consumer Service]:::worker
+        CleanupService[Order Cleanup Service]:::worker
+    end
+
+    %% ================= FLOWS =================
+
+    %% User Order Flow
+    Customer --> WebApp
+    WebApp -->|GraphQL Order Request| OrderAPI
+
+    %% Redis Inventory Reservation
+    OrderAPI -->|Seed Stock if Missing| Redis
+    OrderAPI -->|Acquire Lock| RedLock
+    RedLock --> Redis
+    OrderAPI -->|Check & Decrement Stock| Redis
+
+    %% SQL Order Creation
+    OrderAPI -->|Create Order| OrdersDB
+    OrderAPI -->|Insert Outbox Event| OutboxDB
+
+    %% Outbox to Kafka
+    OutboxWorker -->|Read Pending Events| OutboxDB
+    OutboxWorker -->|Publish OrderCreated| Kafka
+    OutboxWorker -->|Mark Event Sent| OutboxDB
+
+    %% Kafka Consumer Flow
+    Kafka -->|Consume OrderCreated| OrderConsumer
+    OrderConsumer -->|Decrease Final Stock| ProductsDB
+
+    %% Seller Notification
+    OrderConsumer -->|Notify Seller| SignalRHub
+    SignalRHub --> SellerDashboard
+
+    %% Cleanup / Rollback Flow
+    CleanupService -->|Find Expired Orders| OrdersDB
+    CleanupService -->|Mark Cancelled| OrdersDB
+    CleanupService -->|Release Stock| Redis
