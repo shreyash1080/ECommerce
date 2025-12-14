@@ -1,85 +1,74 @@
 graph TD
+    %% --- Styles ---
+    classDef client fill:#e1f5fe,stroke:#01579b,stroke-width:2px,color:#000
+    classDef app fill:#e0f2f1,stroke:#00695c,stroke-width:2px,color:#000
+    classDef redis fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#000
+    classDef db fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#000
+    classDef kafka fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#000
+    classDef worker fill:#fff8e1,stroke:#fbc02d,stroke-width:2px,color:#000
 
-    %% ================= STYLES =================
-    classDef user fill:#f9f,stroke:#333,stroke-width:2px
-    classDef frontend fill:#ccf,stroke:#333,stroke-width:2px
-    classDef backend fill:#cfc,stroke:#333,stroke-width:2px
-    classDef cache fill:#ffcc99,stroke:#333,stroke-width:2px
-    classDef data fill:#f80,stroke:#333,stroke-width:2px
-    classDef worker fill:#fcf,stroke:#333,stroke-width:2px
-    classDef messaging fill:#ffd966,stroke:#333,stroke-width:2px
+    %% --- Actors ---
+    User((User/Buyer)):::client
+    Seller((Seller)):::client
 
-    %% ================= USERS =================
-    Customer[Customer]:::user
-    Seller[Seller/Admin]:::user
-
-    %% ================= FRONTEND =================
-    subgraph Frontend
-        WebApp[React E-commerce Web App]:::frontend
-        SellerDashboard[React Seller Dashboard]:::frontend
+    %% --- Application Layer ---
+    subgraph "Order Processing API (OrderServices.cs)"
+        API[Order Service]:::app
+        LockService[InventoryLockService]:::app
     end
 
-    %% ================= API =================
-    subgraph Backend_API
-        OrderAPI[.NET GraphQL / Order API]:::backend
-        SignalRHub[SignalR Hub]:::backend
+    %% --- Infrastructure Layer ---
+    subgraph "High-Speed Cache & Locking"
+        RedisCache[(Redis Cache\nStock Counts)]:::redis
+        RedLock{{RedLock\nDistributed Lock}}:::redis
     end
 
-    %% ================= INVENTORY =================
-    subgraph Redis_Inventory_Layer
-        Redis[(Redis Cache)]:::cache
-        RedLock[RedLock.NET<br/>Distributed Lock]:::cache
+    subgraph "Persistence Layer (SQL Server)"
+        SQL_Orders[(Order DB\n+ Outbox Table)]:::db
+        SQL_Products[(Product DB\nMaster Inventory)]:::db
     end
 
-    %% ================= DATABASE =================
-    subgraph Databases
-        ProductsDB[(SQL Server<br/>Products DB)]:::data
-        OrdersDB[(SQL Server<br/>Orders DB)]:::data
-        OutboxDB[(Order Outbox Table)]:::data
+    %% --- Async Messaging Layer ---
+    subgraph "Event Bus"
+        OutboxWorker(Outbox Publisher\n*Implied Worker*)
+        KafkaQueue[[Kafka Topic:\ncreate-order-topic]]:::kafka
     end
 
-    %% ================= MESSAGING =================
-    subgraph Messaging
-        Kafka[(Kafka Topic<br/>OrderCreated)]:::messaging
+    %% --- Background Processing ---
+    subgraph "Background Worker (OrderConsumerService.cs)"
+        Consumer[Order Consumer]:::worker
+        SignalR[SignalR Hub]:::worker
     end
 
-    %% ================= BACKGROUND SERVICES =================
-    subgraph Background_Services
-        OutboxWorker[Outbox Publisher Service]:::worker
-        OrderConsumer[Order Consumer Service]:::worker
-        CleanupService[Order Cleanup Service]:::worker
-    end
-
-    %% ================= FLOWS =================
-
-    %% User Order Flow
-    Customer --> WebApp
-    WebApp -->|GraphQL Order Request| OrderAPI
-
-    %% Redis Inventory Reservation
-    OrderAPI -->|Seed Stock if Missing| Redis
-    OrderAPI -->|Acquire Lock| RedLock
-    RedLock --> Redis
-    OrderAPI -->|Check & Decrement Stock| Redis
-
-    %% SQL Order Creation
-    OrderAPI -->|Create Order| OrdersDB
-    OrderAPI -->|Insert Outbox Event| OutboxDB
-
-    %% Outbox to Kafka
-    OutboxWorker -->|Read Pending Events| OutboxDB
-    OutboxWorker -->|Publish OrderCreated| Kafka
-    OutboxWorker -->|Mark Event Sent| OutboxDB
-
-    %% Kafka Consumer Flow
-    Kafka -->|Consume OrderCreated| OrderConsumer
-    OrderConsumer -->|Decrease Final Stock| ProductsDB
-
-    %% Seller Notification
-    OrderConsumer -->|Notify Seller| SignalRHub
-    SignalRHub --> SellerDashboard
-
-    %% Cleanup / Rollback Flow
-    CleanupService -->|Find Expired Orders| OrdersDB
-    CleanupService -->|Mark Cancelled| OrdersDB
-    CleanupService -->|Release Stock| Redis
+    %% --- FLOWS ---
+    
+    %% 1. Redis Seeding & Checking
+    User -->|1. Create Order| API
+    API -->|2. Check/Seed Stock\n(Cache-Aside)| RedisCache
+    RedisCache -.->|If Miss: Read from DB| SQL_Products
+    
+    %% 2. Locking
+    API -->|3. Call Lock Service| LockService
+    LockService -->|4. Acquire Lock (TTL 5s)| RedLock
+    
+    %% 3. Reservation
+    LockService -->|5. Decrement Redis Stock| RedisCache
+    
+    %% 4. Transactional Save
+    API -->|6. SQL Transaction:\nSave Order + Outbox| SQL_Orders
+    
+    %% 5. Rollback Logic
+    API -.->|7. IF SQL FAILS:\nRelease/Increment Stock| RedisCache
+    
+    %% 6. Async Processing
+    SQL_Orders -->|8. Read Outbox| OutboxWorker
+    OutboxWorker -->|9. Publish Event| KafkaQueue
+    
+    KafkaQueue -->|10. Consume Message| Consumer
+    
+    %% 7. Permanent Update
+    Consumer -->|11. Permanent Stock Update\n(DecreaseStockAsync)| SQL_Products
+    
+    %% 8. Notification
+    Consumer -->|12. Notify| SignalR
+    SignalR -->|13. Real-time Update| Seller
