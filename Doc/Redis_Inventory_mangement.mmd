@@ -1,0 +1,80 @@
+graph TD
+    %% --- Styles ---
+    classDef client fill:#e1f5fe,stroke:#01579b,stroke-width:2px,color:#000
+    classDef app fill:#e0f2f1,stroke:#00695c,stroke-width:2px,color:#000
+    classDef redis fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#000
+    classDef db fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#000
+    classDef kafka fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px,color:#000
+    classDef worker fill:#fff8e1,stroke:#fbc02d,stroke-width:2px,color:#000
+
+    %% --- Actors ---
+    User((User Buyer)):::client
+    Seller((Seller)):::client
+
+    %% --- Application Layer ---
+    subgraph "Order Processing API"
+        API[Order Service]:::app
+        LockService[InventoryLockService]:::app
+    end
+
+    %% --- Infrastructure Layer ---
+    subgraph "High Speed Cache and Locking"
+        RedisCache[(Redis Cache Stock)]:::redis
+        RedLock{{RedLock Distributed Lock}}:::redis
+    end
+
+    subgraph "Persistence Layer SQL Server"
+        SQL_Orders[(Order DB and Outbox)]:::db
+        SQL_Products[(Product DB Master Inv)]:::db
+    end
+
+    %% --- Async Messaging Layer ---
+    subgraph "Event Bus"
+        OutboxWorker(Outbox Publisher Worker):::worker
+        KafkaQueue[[Kafka Topic create-order]]:::kafka
+    end
+
+    %% --- Background Processing ---
+    subgraph "Background Services"
+        Consumer[Order Consumer]:::worker
+        SignalR[SignalR Hub]:::worker
+        Cleanup[Order Cleanup Service]:::worker
+    end
+
+    %% --- FLOWS ---
+    
+    %% 1. Redis Seeding & Checking
+    User -->|1. Create Order| API
+    API -->|2. Check or Seed Stock Cache-Aside| RedisCache
+    RedisCache -.->|If Miss Read from DB| SQL_Products
+    
+    %% 2. Locking
+    API -->|3. Call Lock Service| LockService
+    LockService -->|4. Acquire Lock TTL 5s| RedLock
+    
+    %% 3. Reservation
+    LockService -->|5. Decrement Redis Stock| RedisCache
+    
+    %% 4. Transactional Save
+    API -->|6. SQL Transaction Save Order and Outbox| SQL_Orders
+    
+    %% 5. Rollback Logic (Immediate)
+    API -.->|7. IF SQL FAILS Release Stock| RedisCache
+    
+    %% 6. Async Processing
+    SQL_Orders -->|8. Read Outbox| OutboxWorker
+    OutboxWorker -->|9. Publish Event| KafkaQueue
+    
+    KafkaQueue -->|10. Consume Message| Consumer
+    
+    %% 7. Permanent Update
+    Consumer -->|11. Permanent Stock Update| SQL_Products
+    
+    %% 8. Notification
+    Consumer -->|12. Notify| SignalR
+    SignalR -->|13. Real-time Update| Seller
+
+    %% --- NEW: CLEANUP SERVICE FLOW ---
+    Cleanup -->|A. Poll Expired Pending Orders| SQL_Orders
+    Cleanup -.->|B. If Expired: Release Stock| RedisCache
+    Cleanup -.->|C. Mark as Cancelled| SQL_Orders
