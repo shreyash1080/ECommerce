@@ -35,9 +35,10 @@ graph TD
     end
 
     %% --- Background Processing ---
-    subgraph "Background Worker Service"
+    subgraph "Background Services"
         Consumer[Order Consumer]:::worker
         SignalR[SignalR Hub]:::worker
+        Cleanup[Order Cleanup Service]:::worker
     end
 
     %% --- FLOWS ---
@@ -57,7 +58,7 @@ graph TD
     %% 4. Transactional Save
     API -->|6. SQL Transaction Save Order and Outbox| SQL_Orders
     
-    %% 5. Rollback Logic
+    %% 5. Rollback Logic (Immediate)
     API -.->|7. IF SQL FAILS Release Stock| RedisCache
     
     %% 6. Async Processing
@@ -72,3 +73,8 @@ graph TD
     %% 8. Notification
     Consumer -->|12. Notify| SignalR
     SignalR -->|13. Real-time Update| Seller
+
+    %% --- NEW: CLEANUP SERVICE FLOW ---
+    Cleanup -->|A. Poll Expired Pending Orders| SQL_Orders
+    Cleanup -.->|B. If Expired: Release Stock| RedisCache
+    Cleanup -.->|C. Mark as Cancelled| SQL_Orders
