@@ -8,7 +8,7 @@ export type GetSearchResultQueryVariables = Types.Exact<{
 }>;
 
 
-export type GetSearchResultQuery = { __typename?: 'Query', GetSearchProductAsync: { __typename?: 'ServiceResponseOfListOfSearchProductModel', success: boolean, message: string, data?: Array<{ __typename?: 'SearchProductModel', id: number, name: string, description: string, category: string, rank: number } | null> | null } };
+export type GetSearchResultQuery = { __typename?: 'Query', GetSearchProductAsync: { __typename?: 'ServiceResponseOfListOfSearchProductModel', success: boolean, message: string, data?: Array<{ __typename?: 'SearchProductModel', id: number, name: string, description?: string | null, category?: string | null, price: any, discount?: any | null, imageData?: string | null, mimeType?: string | null, totalRank: number } | null> | null } };
 
 
 export const GetSearchResultDocument = gql`
@@ -21,7 +21,11 @@ export const GetSearchResultDocument = gql`
       name
       description
       category
-      rank
+      price
+      discount
+      imageData
+      mimeType
+      totalRank
     }
   }
 }

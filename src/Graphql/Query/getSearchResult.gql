@@ -10,7 +10,11 @@ query GetSearchResult($searchTerm:String!)
       name
       description
       category
-      rank
+      price
+      discount
+      imageData
+      mimeType
+      totalRank
     }
   }
 }

@@ -219,6 +219,7 @@ export type Mutation = {
   addProduct: ServiceResponseOfProductModel;
   createOrder: ServiceResponseOfOrderModel;
   deleteProduct: ServiceResponseOfString;
+  updateOrderStatus: ServiceResponseOfBoolean;
   updateProduct: ServiceResponseOfUpdateProductModel;
   uploadProductImage: ServiceResponseOfProductImage;
 };
@@ -251,6 +252,12 @@ export type MutationCreateOrderArgs = {
 
 export type MutationDeleteProductArgs = {
   productId: Scalars['Int']['input'];
+};
+
+
+export type MutationUpdateOrderStatusArgs = {
+  orderId: Scalars['Long']['input'];
+  orderStatusId: Scalars['Byte']['input'];
 };
 
 
@@ -299,6 +306,19 @@ export type OrderAddressModel = {
   userAddressId?: Maybe<Scalars['Long']['output']>;
 };
 
+export type OrderDetailsResponse = {
+  __typename?: 'OrderDetailsResponse';
+  address?: Maybe<OrderAddressModel>;
+  customerId: Scalars['Long']['output'];
+  items: Array<OrderItemResponse>;
+  orderDate: Scalars['DateTime']['output'];
+  orderId: Scalars['Long']['output'];
+  orderStatusId: Scalars['Byte']['output'];
+  paymentStatusId: Scalars['Byte']['output'];
+  shippingAmount: Scalars['Decimal']['output'];
+  shippingMethod?: Maybe<Scalars['String']['output']>;
+};
+
 export type OrderInput = {
   customerId: Scalars['ID']['input'];
   notes?: InputMaybe<Scalars['String']['input']>;
@@ -328,6 +348,20 @@ export type OrderItemModel = {
   taxAmount: Scalars['Decimal']['output'];
   unitPrice: Scalars['Decimal']['output'];
   variantId?: Maybe<Scalars['Long']['output']>;
+};
+
+export type OrderItemResponse = {
+  __typename?: 'OrderItemResponse';
+  category?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  imageBase64?: Maybe<Scalars['String']['output']>;
+  mimeType?: Maybe<Scalars['String']['output']>;
+  orderItemId: Scalars['Long']['output'];
+  productId: Scalars['Long']['output'];
+  productName: Scalars['String']['output'];
+  quantity: Scalars['Int']['output'];
+  supplier?: Maybe<Scalars['String']['output']>;
+  unitPrice: Scalars['Decimal']['output'];
 };
 
 export type OrderModel = {
@@ -454,6 +488,8 @@ export type Query = {
   GetEcomAdminPromotionalContentsAsync: ServiceResponseOfListOfEcomAdminPromotionalContentModel;
   GetEcomProductByIdAsync: ServiceResponseOfEcomProductModel;
   GetEcomProductsAsync: ServiceResponseOfListOfEcomProductModel;
+  GetOrdersBySellerId: ServiceResponseOfIEnumerableOfOrderModel;
+  GetOrdersForUser: ServiceResponseOfListOfOrderDetailsResponse;
   GetProductsAsync: Array<ProductModel>;
   GetSearchProductAsync: ServiceResponseOfListOfSearchProductModel;
   GetUserAddressesAsync: ServiceResponseOfListOfAddressModel;
@@ -488,6 +524,16 @@ export type QueryGetEcomProductsAsyncArgs = {
 };
 
 
+export type QueryGetOrdersBySellerIdArgs = {
+  sellerId: Scalars['Int']['input'];
+};
+
+
+export type QueryGetOrdersForUserArgs = {
+  userId: Scalars['Long']['input'];
+};
+
+
 export type QueryGetProductsAsyncArgs = {
   userId: Scalars['Int']['input'];
 };
@@ -518,11 +564,15 @@ export type ResponseUserModel = {
 
 export type SearchProductModel = {
   __typename?: 'SearchProductModel';
-  category: Scalars['String']['output'];
-  description: Scalars['String']['output'];
+  category?: Maybe<Scalars['String']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  discount?: Maybe<Scalars['Decimal']['output']>;
   id: Scalars['Int']['output'];
+  imageData?: Maybe<Scalars['String']['output']>;
+  mimeType?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
-  rank: Scalars['Int']['output'];
+  price: Scalars['Decimal']['output'];
+  totalRank: Scalars['Int']['output'];
 };
 
 export type ServiceResponseOfAddressModel = {
@@ -532,9 +582,23 @@ export type ServiceResponseOfAddressModel = {
   success: Scalars['Boolean']['output'];
 };
 
+export type ServiceResponseOfBoolean = {
+  __typename?: 'ServiceResponseOfBoolean';
+  data: Scalars['Boolean']['output'];
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
 export type ServiceResponseOfEcomProductModel = {
   __typename?: 'ServiceResponseOfEcomProductModel';
   data?: Maybe<EcomProductModel>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfIEnumerableOfOrderModel = {
+  __typename?: 'ServiceResponseOfIEnumerableOfOrderModel';
+  data?: Maybe<Array<Maybe<OrderModel>>>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };
@@ -563,6 +627,13 @@ export type ServiceResponseOfListOfEcomAdminPromotionalContentModel = {
 export type ServiceResponseOfListOfEcomProductModel = {
   __typename?: 'ServiceResponseOfListOfEcomProductModel';
   data?: Maybe<Array<Maybe<EcomProductModel>>>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfListOfOrderDetailsResponse = {
+  __typename?: 'ServiceResponseOfListOfOrderDetailsResponse';
+  data?: Maybe<Array<Maybe<OrderDetailsResponse>>>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };

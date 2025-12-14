@@ -2,7 +2,7 @@ import { ApolloClient, ApolloLink, InMemoryCache, createHttpLink } from '@apollo
 import { onError } from '@apollo/client/link/error';
 
 // Define the URI for your GraphQL API endpoint.
-const API_URI = process.env.REACT_APP_API_URI || "http://localhost:8080/graphql";
+const API_URI ="http://localhost:8080/graphql";
 
 console.log("🔗 Connecting to GraphQL API at:", API_URI);
 

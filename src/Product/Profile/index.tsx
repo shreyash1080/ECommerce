@@ -1,6 +1,7 @@
 import { useState } from "react";
 import style from "../../CSS/Profile.module.css";
 import Address from "./address";
+import Orders from "./Orders";
 
 const ProfileScreen = () => {
   const [activeSection, setActiveSection] = useState<"profile" | "orders" | "address">("profile");
@@ -8,7 +9,7 @@ const ProfileScreen = () => {
   const renderSection = () => {
     switch (activeSection) {
       case "orders":
-        return <> order</>;
+        return <Orders />;
       case "address":
         return <Address />;
       default:
