@@ -8,7 +8,7 @@ export type GetOrdersForUserQueryVariables = Types.Exact<{
 }>;
 
 
-export type GetOrdersForUserQuery = { __typename?: 'Query', GetOrdersForUser: { __typename?: 'ServiceResponseOfListOfOrderDetailsResponse', success: boolean, message: string, data?: Array<{ __typename?: 'OrderDetailsResponse', orderId: any, orderDate: any, orderStatusId: any, shippingAmount: any, items: Array<{ __typename?: 'OrderItemResponse', productId: any, unitPrice: any, productName: string, description?: string | null, category?: string | null, supplier?: string | null, imageBase64?: string | null }> } | null> | null } };
+export type GetOrdersForUserQuery = { __typename?: 'Query', GetOrdersForUser: { __typename?: 'ServiceResponseOfListOfOrderDetailsResponse', success: boolean, message: string, data?: Array<{ __typename?: 'OrderDetailsResponse', orderId: any, orderDate: any, orderStatusId: any, shippingAmount: any, items: Array<{ __typename?: 'OrderItemResponse', orderItemId: any, productId: any, unitPrice: any, productName: string, description?: string | null, category?: string | null, supplier?: string | null, imageBase64?: string | null }> } | null> | null } };
 
 
 export const GetOrdersForUserDocument = gql`
@@ -22,6 +22,7 @@ export const GetOrdersForUserDocument = gql`
       orderStatusId
       shippingAmount
       items {
+        orderItemId
         productId
         unitPrice
         productName

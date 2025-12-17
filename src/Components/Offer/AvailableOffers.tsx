@@ -76,7 +76,9 @@ function AvailableOffers() {
  
     return (
         <div className={style.offersContainer}>
-            <h4>Available offers</h4>
+           <strong>
+           Available offers
+           </strong>
             {/* FIX: Mapping over 'displayedOffers' */}
             {displayedOffers.map((offer) => (
                 <div key={offer.offerId} className={style.offerCard}>

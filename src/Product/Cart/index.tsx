@@ -1,4 +1,4 @@
-import  { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import style from "../../CSS/Cart.module.css";
 import CartItem from "./CartItem";
 import type { AppDispatch, RootState } from "../../ReduxStore/store";
@@ -16,8 +16,7 @@ import { AddAddressForm } from "../Profile/AddAddressForm"; // Make sure this pa
 
 function ViewCart() {
   const navigate = useNavigate();
-  const userId = useAuth(); 
-  console.log("userId",userId)
+  const user = useAuth();
   const cartItems = useSelector(
     (state: RootState) => state.persistedCartReducer.cartReducer.items
   );
@@ -27,12 +26,12 @@ function ViewCart() {
 
   const totalAmount = cartItems.reduce((total, item) => {
     if (item.price !== undefined && item.discount !== undefined) {
-      const discountedPrice = item.price - (item.price * item.discount / 100);
+      const discountedPrice = item.price - (item.price * item.discount) / 100;
       return total + discountedPrice * item.quantity;
     }
     return total;
-  }, 0); 
-  
+  }, 0);
+
   const totalDiscount = cartItems.reduce((total, item) => {
     if (item.price !== undefined && item.discount !== undefined) {
       const discountAmount = (item.price * item.discount) / 100;
@@ -43,16 +42,21 @@ function ViewCart() {
   const shiipingAmount = totalAmount > 500 ? 0 : 50;
   const buymoreAmt = cartItems.length > 1 ? 50 : 0;
   const finalSubtotal = totalAmount - totalDiscount - buymoreAmt;
-  const totalTax = finalSubtotal * 0.18; 
+  const totalTax = finalSubtotal * 0.18;
   const finalTotal = finalSubtotal + shiipingAmount + totalTax;
 
   const dispatch = useDispatch<AppDispatch>();
   // --- GraphQL Mutations & Queries ---
   const [createNewOrder] = useCreateNewOrderMutation({
-    onCompleted: () => {
-      toast.success("Order Placed Successfully!");
-      navigate("/checkout");
-     dispatch({ type: "cart/clearCart" });
+    onCompleted: (data) => {
+      const result = data?.createOrder;
+      if (result.success) {
+        toast.success(result.message);
+        navigate("/checkout");
+        dispatch({ type: "cart/clearCart" });
+      } else {
+        toast.error(result.message);
+      }
     },
     onError: (error) => {
       toast.error(`Error: ${error.message}`);
@@ -61,20 +65,24 @@ function ViewCart() {
 
   const { data, error, loading, refetch } = useGetUserAddressesAsyncQuery({
     variables: {
-      UserId: userId,
+      UserId: Number(user?.user_id),
     },
     fetchPolicy: "network-only",
-    skip: !userId, 
+    skip: !user,
   });
 
   useEffect(() => {
-    if (data?.GetUserAddressesAsync?.data && !address && data.GetUserAddressesAsync.data.length > 0) {
+    if (
+      data?.GetUserAddressesAsync?.data &&
+      !address &&
+      data.GetUserAddressesAsync.data.length > 0
+    ) {
       setAddress(data.GetUserAddressesAsync.data[0] as AddressFormValues);
     }
-  }, [data, address]); 
+  }, [data, address]);
 
   function handlePlaceOrder(): void {
-    if (!userId) {
+    if (!user?.user_id) {
       toast.error("Please log in to place an order.");
       return;
     }
@@ -86,7 +94,7 @@ function ViewCart() {
     createNewOrder({
       variables: {
         orderInput: {
-          customerId: userId.toString(), 
+          customerId: user.user_id.toString(),
           orderItems: cartItems.map((item) => {
             const itemPrice = item?.price || 0;
             const itemDiscount = item?.discount || 0;
@@ -94,7 +102,7 @@ function ViewCart() {
             const itemTax = (itemPrice - itemDiscountAmount) * 0.18;
 
             return {
-              productId: item?.id?.toString() || "", 
+              productId: item?.id?.toString() || "",
               quantity: item?.quantity || 0,
               unitPrice: itemPrice,
               discountAmount: itemDiscountAmount,
@@ -126,19 +134,21 @@ function ViewCart() {
 
   const handleAddressAdded = (newAddress: AddressFormValues) => {
     setAddress(newAddress);
-    setShowPopup(false); 
-    refetch(); 
+    setShowPopup(false);
+    refetch();
   };
 
   const renderAddress = () => {
     if (loading) return <span>Loading address...</span>;
-    if (error) return <span className={style.noAddress}>Error loading address</span>;
+    if (error)
+      return <span className={style.noAddress}>Error loading address</span>;
     if (!address) {
       return <span className={style.noAddress}>No Address Selected</span>;
     }
     return (
       <span>
-        {address.addressLine1}, {address.city}, {address.state} - {address.postalCode}
+        {address.addressLine1}, {address.city}, {address.state} -{" "}
+        {address.postalCode}
       </span>
     );
   };
@@ -147,7 +157,10 @@ function ViewCart() {
     return (
       <div className={style.emptyCart}>
         <p>Your Cart is Empty</p>
-        <img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjIwc29rOWJ5NmduOG8wNTdpeTJsa2NnaGc3emZhN25uM3A0cmVyNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/giXLnhxp60zEEIkq8K/giphy.gif" alt="Empty Cart" />
+        <img
+          src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExMjIwc29rOWJ5NmduOG8wNTdpeTJsa2NnaGc3emZhN25uM3A0cmVyNCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/giXLnhxp60zEEIkq8K/giphy.gif"
+          alt="Empty Cart"
+        />
       </div>
     );
   }
@@ -158,7 +171,10 @@ function ViewCart() {
         <div>
           <div className={style.address}>
             <p>Deliver to: {renderAddress()}</p>
-            <button className={style.AddAddressBtn} onClick={() => setShowPopup(true)}>
+            <button
+              className={style.AddAddressBtn}
+              onClick={() => setShowPopup(true)}
+            >
               {address ? "Change Address" : "Add Address"}
             </button>
           </div>
@@ -170,10 +186,16 @@ function ViewCart() {
             </div>
           </div>
           <div className={style.placeOrder}>
-            <Tooltip title={!address ? "Please Add Address to Place Order" : "Confirm Order"}>
+            <Tooltip
+              title={
+                !address ? "Please Add Address to Place Order" : "Confirm Order"
+              }
+            >
               <span>
                 <button
-                  className={`${style.placeOrderBtn} ${!address ? style.disabledBtn : ""}`}
+                  className={`${style.placeOrderBtn} ${
+                    !address ? style.disabledBtn : ""
+                  }`}
                   onClick={handlePlaceOrder}
                   disabled={!address}
                 >
@@ -226,28 +248,35 @@ function ViewCart() {
                 </tr>
                 <tr className={style.totalAmountRow}>
                   <td className={style.totalAmountText}>Total Amount:</td>
-                  <td className={`${style.totalAmount} ${style.priceDetailsPrice}`}>
+                  <td
+                    className={`${style.totalAmount} ${style.priceDetailsPrice}`}
+                  >
                     &#8377;{finalTotal.toFixed(2)}
                   </td>
                 </tr>
               </tbody>
             </table>
             <span className={style.finalSaving}>
-              You will save &#8377;{(totalDiscount + buymoreAmt).toFixed(2)} on this order
+              You will save &#8377;{(totalDiscount + buymoreAmt).toFixed(2)} on
+              this order
             </span>
           </div>
         </div>
         <div className={style.footer}>
           <hr />
-          Policies:Returns Policy | Terms of use | Security Privacy © 2025-26 Ecommerce.com
+          Policies:Returns Policy | Terms of use | Security Privacy © 2025-26
+          Ecommerce.com
         </div>
       </>
       <hr />
 
       <PopUp display={showPopup} onClose={() => setShowPopup(false)}>
-        <AddAddressForm  onAddressAdded={() => {
-                refetch();       
-                setShowPopup(false)}} />
+        <AddAddressForm
+          onAddressAdded={() => {
+            refetch();
+            setShowPopup(false);
+          }}
+        />
       </PopUp>
     </div>
   );

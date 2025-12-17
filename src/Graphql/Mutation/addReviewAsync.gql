@@ -1,0 +1,6 @@
+mutation AddReview($productReview: ProductReviewInput!, $files: [Upload!]!) {
+  addReview(productReview: $productReview, files: $files) {
+    success
+    message
+  }
+}

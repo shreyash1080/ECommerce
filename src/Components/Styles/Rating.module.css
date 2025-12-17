@@ -1,0 +1,9 @@
+.ratingStar {
+  font-size: 36px;
+  padding: 10px;
+  color: #ccc;
+}
+
+.filledStar {
+  color: #ffc107;
+}

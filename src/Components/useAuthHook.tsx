@@ -2,15 +2,9 @@
 import {jwtDecode} from "jwt-decode"; // CHANGED: default import
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { User } from "../Types/User";
 
-interface User
-{
-  user_id: number;
-  firstName:  string;
-  lastName: string;
-  email: string;
-  role: string;
-}
+
 
 // useAuth.ts
 export const useAuth = () => {

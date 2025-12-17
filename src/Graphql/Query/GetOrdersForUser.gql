@@ -8,6 +8,7 @@ query GetOrdersForUser($UserId: Long!) {
       orderStatusId
       shippingAmount
       items {
+        orderItemId
         productId
         unitPrice
         productName

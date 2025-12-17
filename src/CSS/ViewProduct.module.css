@@ -3,6 +3,7 @@
     grid-template-columns:110px 500px 1fr; 
     height: 100vh;
     margin-top: 20px;
+    padding-top: 20px;
     background-color: #ffffff;
   }
   .viewImagesThumnail{
@@ -24,11 +25,12 @@
   }
   .viewImagesColumns > img {
     background-color: rgb(252, 252, 252);
-    width: 100px;
-    height: 100px;
-    object-fit: fill;
+    image-rendering: auto;
+    width: 60px;
+    height: 80px;
+    object-fit: contain;
     border: 2px solid rgb(221, 221, 221);
-    padding: 2px; 
+    padding: 4px; 
   }
   
   .viewImagesColumns > img:hover {
@@ -44,6 +46,15 @@
   }
   .viewProductRight{
     background-color: #ffffff;
+    overflow-y: scroll;
+    /* Hide scrollbar for Chrome, Safari and Opera */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  /*  Hide scrollbar for IE, Edge and Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
   }
   .viewProductImage {
     flex: 1; 
@@ -63,6 +74,7 @@
     height: auto;
     max-height: 100%;
     object-fit: contain;
+    
   }
   
   .addButton {
@@ -82,13 +94,13 @@
   padding: 20px;
 }
 .viewProductRightDetails> h1{
-    font-size: 24px;
+    font-size: 22px;
     font-weight: bold;
     margin-bottom: 2px;
 }
 
 .viewProductRightDetails> h3{
-  font-size: 22px;
+  font-size: 18px;
 }
 .addButton{
   display: flex;
@@ -113,13 +125,13 @@ background-color: rgb(219, 172, 42);
 
 .specialPrice{
   font-weight: 600;
-  font-size: 24px;
+  font-size: 22px;
   color: #398e56;
 }
 .priceDetails > h2{
   margin: 0;
   padding: 0;
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 700;
 }
 .originalPrice {
@@ -154,7 +166,6 @@ background-color: rgb(219, 172, 42);
     overflow-y: auto;
   }
 
-  /* Thumbnails */
   .viewImagesThumnail {
    display: none;
   }
