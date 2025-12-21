@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useAuth } from "../../Components/useAuthHook";
 import style from "../../CSS/UserOrder.module.css";
-import { useGetOrdersForUserQuery } from "../../Graphql/Generated/GetOrdersForUser.generated";
+import { useGetOrdersForUserQuery } from "../../Graphql/Query/GetOrdersForUser.generated";
 import { PopUp } from "../../Components/PopUp";
 import Rating from "../../Components/Rating";
 import AddImages from "../../assets/add-images.svg";
-import { useAddReviewMutation } from "../../Graphql/Generated/addReviewAsync.generated";
+import { useAddReviewMutation } from "../../Graphql/Mutation/addReviewAsync.generated";
 import { Formik } from "formik";
 import { toast } from "react-toastify";
 

@@ -489,6 +489,24 @@ export type ProductModel = {
   userId: Scalars['Int']['output'];
 };
 
+export type ProductRatingSummaryDto = {
+  __typename?: 'ProductRatingSummaryDto';
+  avgRating: Scalars['Decimal']['output'];
+  breakdown?: Maybe<Array<RatingBreakdownDto>>;
+  totalReviews: Scalars['Int']['output'];
+};
+
+export type ProductReviewDto = {
+  __typename?: 'ProductReviewDto';
+  productId: Scalars['Int']['output'];
+  ratingValue: Scalars['Byte']['output'];
+  reviewDate: Scalars['DateTime']['output'];
+  reviewDescription?: Maybe<Scalars['String']['output']>;
+  reviewId: Scalars['Int']['output'];
+  reviewerName: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
 export type ProductReviewInput = {
   createdDate?: InputMaybe<Scalars['DateTime']['input']>;
   isApproved?: InputMaybe<Scalars['Boolean']['input']>;
@@ -499,6 +517,12 @@ export type ProductReviewInput = {
   reviewImages?: InputMaybe<Array<ReviewImageInput>>;
   title: Scalars['String']['input'];
   userId: Scalars['ID']['input'];
+};
+
+export type ProductReviewsGraphResponse = {
+  __typename?: 'ProductReviewsGraphResponse';
+  ratingSummary?: Maybe<ProductRatingSummaryDto>;
+  reviews: Array<ProductReviewDto>;
 };
 
 export type Query = {
@@ -514,6 +538,7 @@ export type Query = {
   GetSearchProductAsync: ServiceResponseOfListOfSearchProductModel;
   GetUserAddressesAsync: ServiceResponseOfListOfAddressModel;
   GetUserLoginAsync: Scalars['String']['output'];
+  getProductReviews: ProductReviewsGraphResponse;
 };
 
 
@@ -572,6 +597,17 @@ export type QueryGetUserAddressesAsyncArgs = {
 export type QueryGetUserLoginAsyncArgs = {
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
+};
+
+
+export type QueryGetProductReviewsArgs = {
+  productId: Scalars['Long']['input'];
+};
+
+export type RatingBreakdownDto = {
+  __typename?: 'RatingBreakdownDto';
+  count: Scalars['Int']['output'];
+  stars: Scalars['Int']['output'];
 };
 
 export type ResponseUserModel = {

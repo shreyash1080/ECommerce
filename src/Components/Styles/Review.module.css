@@ -3,12 +3,14 @@
 }
 .ratingReviewContainer{
     display: grid;
-    grid-template-columns: 4fr 8fr;
-
+    grid-template-columns: 3fr 9fr;
+    justify-content: center;
+    align-items: center;
+   margin-bottom: 40px;
 }
+
 .reviewRatingText{
     max-width: 200px;
-
 }
 .reviewTitle {
     font-size: 1.50rem;
@@ -43,6 +45,29 @@
 .progressBar > span{
 font-size: 14px;
 margin-right: 4px;
+}
+.reviewListContainer{
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+}
+.reviewTitle{
+    font-size: 0.92rem;
+}
+.reviewTitle > span{
+background-color: #388f3d;
+color: #ffffff;
+padding: 4px;
+border-radius: 5px;
+font-weight: 400;
+}
+.reviewDescription{
+    margin-top: 15px;
+    font-size: 0.92rem;
+    margin-bottom: 15px;
+
+}
+.reviewReviewer{
+    font-size: 0.90rem;
 }
 
 @media  (max-width: 768px)  {

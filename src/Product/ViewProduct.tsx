@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import style from "../CSS/ViewProduct.module.css";
-import { useGetEcomProductByIdAsyncQuery } from "../Graphql/Generated/getEcomProductById.generated";
+import { useGetEcomProductByIdAsyncQuery } from "../Graphql/Query/getEcomProductById.generated";
 import { toast } from "react-toastify";
 import CartIcon from "../assets/reshot-icon-cart-3P7KLNBVUE.svg";
 import { useDispatch } from "react-redux";
@@ -144,21 +144,15 @@ const ViewProduct = () => {
               </div>
             </div>
             {/* Available Offers Compnent */}
-            <div>
+            <div className={style.availableOffers}>
               <AvailableOffers />
             </div>
 
             {/* Product Review Compnent */}
-            <div>
+            <div className={style.productReview}>
                <ProductReview />
             </div>
-            <div>
-               <ProductReview />
-            </div> <div>
-               <ProductReview />
-            </div> <div>
-               <ProductReview />
-            </div>
+         
           </div>
         </>
       )}

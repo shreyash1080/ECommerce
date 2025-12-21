@@ -1,5 +1,5 @@
 import { toast } from "react-toastify";
-import { useGetEcomAdminPromotionalContentsAsyncQuery } from "../Graphql/Generated/GetEcomAdminPromotionalContents.generated";
+import { useGetEcomAdminPromotionalContentsAsyncQuery } from "../Graphql/Query/GetEcomAdminPromotionalContents.generated";
 import style from "./Styles/GridFourItems.module.css";
 import { useNavigate } from "react-router-dom";
 

@@ -4,14 +4,14 @@ import CartItem from "./CartItem";
 import type { AppDispatch, RootState } from "../../ReduxStore/store";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { useCreateNewOrderMutation } from "../../Graphql/Generated/createNewOrder.generated";
+import { useCreateNewOrderMutation } from "../../Graphql/Mutation/createNewOrder.generated";
 import { toast } from "react-toastify";
 import { useAuth } from "../../Components/useAuthHook";
 import { OrderAddressInput } from "../../Graphql/Generated/graphql";
 import { Tooltip } from "@mui/material";
 import { PopUp } from "../../Components/PopUp";
 import { AddressFormValues } from "../../Types/AddressFormValues"; // Make sure this path is correct
-import { useGetUserAddressesAsyncQuery } from "../../Graphql/Generated/getUserAddressesAsync.generated";
+import { useGetUserAddressesAsyncQuery } from "../../Graphql/Query/getUserAddressesAsync.generated";
 import { AddAddressForm } from "../Profile/AddAddressForm"; // Make sure this path is correct
 
 function ViewCart() {

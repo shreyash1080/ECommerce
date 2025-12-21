@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import style from "../../CSS/Address.module.css";
-import { useGetUserAddressesAsyncQuery } from "../../Graphql/Generated/getUserAddressesAsync.generated";
+import { useGetUserAddressesAsyncQuery } from "../../Graphql/Query/getUserAddressesAsync.generated";
 import { useAuth } from "../../Components/useAuthHook";
 import { AddressFormValues } from "../../Types/AddressFormValues"
 import { AddAddressForm } from "./AddAddressForm"; 
