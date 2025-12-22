@@ -3,7 +3,7 @@ import '../Components/Styles/navbar.css';
 import type { RootState } from "../ReduxStore/store";
 import { useSelector } from "react-redux";
 import { useState } from 'react';
-import { useGetSearchResultQuery } from '../Graphql/Generated/getSearchResult.generated';
+import { useGetSearchResultQuery } from '../Graphql/Query/getSearchResult.generated';
 import {useDebounce} from '../Utils/useDebounce'
 
 export default function Navbar() {

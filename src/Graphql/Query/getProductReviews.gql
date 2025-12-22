@@ -1,0 +1,21 @@
+query GetProductReviews($productId: Long!) {
+  getProductReviews(productId: $productId) {
+ reviews {
+      reviewId
+      title
+      ratingValue
+      reviewDescription
+      reviewerName
+      reviewDate
+    }
+    ratingSummary {
+      avgRating
+      totalReviews
+      breakdown {
+        stars
+        count
+      }
+    }
+
+  }
+}

@@ -13,6 +13,7 @@ export type Scalars = {
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
   Byte: { input: any; output: any; }
+  ByteArray: { input: any; output: any; }
   DateTime: { input: any; output: any; }
   Decimal: { input: any; output: any; }
   Long: { input: any; output: any; }
@@ -21,7 +22,7 @@ export type Scalars = {
 
 export type AddProductImageInput = {
   id?: InputMaybe<Scalars['Int']['input']>;
-  imageData?: InputMaybe<Array<Scalars['Byte']['input']>>;
+  imageData?: InputMaybe<Array<Scalars['ByteArray']['input']>>;
   /** The MIME type of the image, e.g. image/png. */
   mimeType: Scalars['String']['input'];
   /** The ID of the product to which this image belongs. */
@@ -217,6 +218,7 @@ export type Mutation = {
   AddEcomUsersAsync: ServiceResponseOfResponseUserModel;
   addAddress: ServiceResponseOfAddressModel;
   addProduct: ServiceResponseOfProductModel;
+  addReview: ServiceResponseOfBoolean;
   createOrder: ServiceResponseOfOrderModel;
   deleteProduct: ServiceResponseOfString;
   updateOrderStatus: ServiceResponseOfBoolean;
@@ -242,6 +244,12 @@ export type MutationAddAddressArgs = {
 
 export type MutationAddProductArgs = {
   productModel: AddProductInput;
+};
+
+
+export type MutationAddReviewArgs = {
+  files: Array<Scalars['Upload']['input']>;
+  productReview: ProductReviewInput;
 };
 
 
@@ -459,7 +467,7 @@ export type Product = {
 export type ProductImage = {
   __typename?: 'ProductImage';
   id: Scalars['Int']['output'];
-  imageData?: Maybe<Array<Scalars['Byte']['output']>>;
+  imageData?: Maybe<Array<Scalars['ByteArray']['output']>>;
   mimeType?: Maybe<Scalars['String']['output']>;
   product?: Maybe<Product>;
   productId?: Maybe<Scalars['Int']['output']>;
@@ -481,6 +489,42 @@ export type ProductModel = {
   userId: Scalars['Int']['output'];
 };
 
+export type ProductRatingSummaryDto = {
+  __typename?: 'ProductRatingSummaryDto';
+  avgRating: Scalars['Decimal']['output'];
+  breakdown?: Maybe<Array<RatingBreakdownDto>>;
+  totalReviews: Scalars['Int']['output'];
+};
+
+export type ProductReviewDto = {
+  __typename?: 'ProductReviewDto';
+  productId: Scalars['Int']['output'];
+  ratingValue: Scalars['Byte']['output'];
+  reviewDate: Scalars['DateTime']['output'];
+  reviewDescription?: Maybe<Scalars['String']['output']>;
+  reviewId: Scalars['Int']['output'];
+  reviewerName: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
+export type ProductReviewInput = {
+  createdDate?: InputMaybe<Scalars['DateTime']['input']>;
+  isApproved?: InputMaybe<Scalars['Boolean']['input']>;
+  orderItemId?: InputMaybe<Scalars['ID']['input']>;
+  productId: Scalars['ID']['input'];
+  ratingValue: Scalars['Byte']['input'];
+  reviewDescription?: InputMaybe<Scalars['String']['input']>;
+  reviewImages?: InputMaybe<Array<ReviewImageInput>>;
+  title: Scalars['String']['input'];
+  userId: Scalars['ID']['input'];
+};
+
+export type ProductReviewsGraphResponse = {
+  __typename?: 'ProductReviewsGraphResponse';
+  ratingSummary?: Maybe<ProductRatingSummaryDto>;
+  reviews: Array<ProductReviewDto>;
+};
+
 export type Query = {
   __typename?: 'Query';
   GetAdminDashUserLoginAsync: Scalars['String']['output'];
@@ -494,6 +538,7 @@ export type Query = {
   GetSearchProductAsync: ServiceResponseOfListOfSearchProductModel;
   GetUserAddressesAsync: ServiceResponseOfListOfAddressModel;
   GetUserLoginAsync: Scalars['String']['output'];
+  getProductReviews: ProductReviewsGraphResponse;
 };
 
 
@@ -554,12 +599,30 @@ export type QueryGetUserLoginAsyncArgs = {
   password: Scalars['String']['input'];
 };
 
+
+export type QueryGetProductReviewsArgs = {
+  productId: Scalars['Long']['input'];
+};
+
+export type RatingBreakdownDto = {
+  __typename?: 'RatingBreakdownDto';
+  count: Scalars['Int']['output'];
+  stars: Scalars['Int']['output'];
+};
+
 export type ResponseUserModel = {
   __typename?: 'ResponseUserModel';
   addressId?: Maybe<Scalars['Long']['output']>;
   email: Scalars['String']['output'];
   firstName?: Maybe<Scalars['String']['output']>;
   lastName?: Maybe<Scalars['String']['output']>;
+};
+
+export type ReviewImageInput = {
+  imageData: Scalars['ByteArray']['input'];
+  imageId?: InputMaybe<Scalars['ID']['input']>;
+  mimeType: Scalars['String']['input'];
+  reviewId?: InputMaybe<Scalars['ID']['input']>;
 };
 
 export type SearchProductModel = {

@@ -3,7 +3,7 @@ import { FC } from "react";
 import * as Yup from "yup";
 import styles from "../../CSS/Login.module.css";
 import { Link, useNavigate } from "react-router-dom";
-import { useGetUserLoginLazyQuery } from "../../Graphql/Generated/getUserLogin.generated";
+import { useGetUserLoginLazyQuery } from "../../Graphql/Query/getUserLogin.generated";
 import { toast } from "react-toastify";
 
 const Login: FC = () => {

@@ -1,7 +1,7 @@
 import React from "react";
 import style from "../CSS/ProductDetailsPage.module.css";
 import ProductClickDisplay from "./ProductClickDisaply";
-import { useGetEcomProductsQuery } from "../Graphql/Generated/getEcomProducts.generated";
+import { useGetEcomProductsQuery } from "../Graphql/Query/getEcomProducts.generated";
 import { useParams } from "react-router-dom";
 
 const ProductDetailPage: React.FC = () => {

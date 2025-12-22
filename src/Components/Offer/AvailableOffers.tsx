@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import style from "../Styles/AvailableOffers.module.css";
 import { useParams } from 'react-router-dom';
-import { useGetProductOffersLazyQuery } from '../../Graphql/Generated/getAvailableOffers.generated';
+import { useGetProductOffersLazyQuery } from '../../Graphql/Query/getAvailableOffers.generated';
 import { toast } from 'react-toastify';
 import { Offer } from '../../Types/OfferTypes';
 import { getOfferSentence } from '../../Utils/offerUtils';
@@ -76,7 +76,9 @@ function AvailableOffers() {
  
     return (
         <div className={style.offersContainer}>
-            <h4>Available offers</h4>
+           <strong>
+           Available offers
+           </strong>
             {/* FIX: Mapping over 'displayedOffers' */}
             {displayedOffers.map((offer) => (
                 <div key={offer.offerId} className={style.offerCard}>

@@ -5,7 +5,7 @@ import styles from "../../CSS/Login.module.css";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
-import { useAddEcomUserMutation } from "../../Graphql/Generated/addUserMutation.generated";
+import { useAddEcomUserMutation } from "../../Graphql/Mutation/addUserMutation.generated";
 
 
 const SignUp: FC = () => {

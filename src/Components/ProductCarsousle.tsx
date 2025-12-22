@@ -1,6 +1,6 @@
 import React from "react";
 import style from "./Styles/ProductCarsousle.module.css";
-import { useGetEcomProductsQuery } from "../Graphql/Generated/getEcomProducts.generated";
+import { useGetEcomProductsQuery } from "../Graphql/Query/getEcomProducts.generated";
 import CarsousleProduct from "./CarsousleProduct";
 import { useNavigate } from "react-router-dom";
 

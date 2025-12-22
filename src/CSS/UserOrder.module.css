@@ -69,3 +69,19 @@
     font-size: 16px;
     margin-top: 4px;
 }
+
+.textContainer > input{
+    width: 594px;
+}
+
+.AddReview
+{
+    border: none;
+    background-color: #2874f0;
+    color: white;
+    border-radius: 6px;
+    padding: 4px;
+    margin-top: 10px;
+    display: inline-block;
+    float: right;
+}

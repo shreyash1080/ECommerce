@@ -3,7 +3,7 @@ import { Tooltip } from "@mui/material";
 import { Formik, Form, Field, ErrorMessage } from "formik";
 import style from "../../CSS/Address.module.css";
 import { States } from "../../Utils/States";
-import { useAddAddressMutation } from "../../Graphql/Generated/addAddressAsync.generated";
+import { useAddAddressMutation } from "../../Graphql/Mutation/addAddressAsync.generated";
 import { toast } from "react-toastify";
 import * as Yup from "yup";
 import { useAuth } from "../../Components/useAuthHook";

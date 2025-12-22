@@ -24,19 +24,20 @@ h4{
   .offerName {
     font-weight: bold;
     margin-right: 8px; 
+    font-size: 16px;
   }
   
 
   .offerDescription {
     color: #333;
+    font-size: 16px;
   }
   
-  /* The "T&C" link */
   .tnc {
     font-size: 0.8rem;
     color: #2874f0;
-    margin-left: 8px;    /* Adds space before T&C */
-    white-space: nowrap; /* Prevents "T&C" from wrapping to a new line */
+    margin-left: 8px;   
+    white-space: nowrap;
     cursor: pointer;
   }
 

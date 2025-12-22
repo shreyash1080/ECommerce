@@ -1,14 +1,15 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import style from "../CSS/ViewProduct.module.css";
-import { useGetEcomProductByIdAsyncQuery } from "../Graphql/Generated/getEcomProductById.generated";
+import { useGetEcomProductByIdAsyncQuery } from "../Graphql/Query/getEcomProductById.generated";
 import { toast } from "react-toastify";
 import CartIcon from "../assets/reshot-icon-cart-3P7KLNBVUE.svg";
 import { useDispatch } from "react-redux";
 import Bolt from "../assets/icons8-lightning-bolt-48.png";
 import AvailableOffers from "../Components/Offer/AvailableOffers";
-import { RootState, AppDispatch } from "../ReduxStore/store";
+import {  AppDispatch } from "../ReduxStore/store";
 import { addToCart } from "../ReduxStore/cartSlice";
+import ProductReview from "../Components/Offer/ProductReview";
 
 const ViewProduct = () => {
   const { productId } = useParams<{ productId: string }>();
@@ -24,7 +25,6 @@ const ViewProduct = () => {
   });
 
   useEffect(() => {
-    // Set first image as default when data loads
     if (data?.GetEcomProductByIdAsync?.data?.productImages?.length) {
       const firstImage = data.GetEcomProductByIdAsync.data.productImages[0];
       setImageData(
@@ -143,9 +143,16 @@ const ViewProduct = () => {
                 <span className={style.discount}>{discountText}% off</span>
               </div>
             </div>
-            <div>
+            {/* Available Offers Compnent */}
+            <div className={style.availableOffers}>
               <AvailableOffers />
             </div>
+
+            {/* Product Review Compnent */}
+            <div className={style.productReview}>
+               <ProductReview />
+            </div>
+         
           </div>
         </>
       )}
