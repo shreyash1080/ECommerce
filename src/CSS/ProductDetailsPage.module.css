@@ -29,8 +29,8 @@
     border: 1px solid black;
 }
 .productDetailsListContainer{
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
 }
 
 .rangeContainer {

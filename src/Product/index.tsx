@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import style from "../CSS/ProductDetailsPage.module.css";
 import ProductClickDisplay from "./ProductClickDisaply";
-import { useGetEcomProductsQuery } from "../Graphql/Query/getEcomProducts.generated";
 import { useParams } from "react-router-dom";
 import Pagination from "../Components/Common/Pagination";
 import { useGetProductsWithFilterLazyQuery } from "../Graphql/Query/GetProductsWithFilter.generated";
@@ -34,6 +33,7 @@ const ProductDetailPage: React.FC = () => {
         minPrice :debouncedMin ?? 0,
         maxPrice :debouncedMax,
         attributes :[],
+        searchQuery : category ?? "",
       }
       },
     });
