@@ -1,0 +1,30 @@
+query GetProductsWithFilter($filter: ProductFilterInput!,$page: Int!,$pageSize: Int!)
+ {
+  GetProductsWithFilterAsync(filter: $filter,page: $page,pageSize: $pageSize)
+   {
+    success
+    message
+    data {
+      totalCount
+      pageNumber
+      pageSize
+      totalPages
+      hasNextPage
+      items {
+        id
+        name
+        price
+        discount
+        description
+        category
+        skuID
+        supplier
+        productImages {
+          id
+          imageData
+          mimeType
+        }
+      }
+    }
+  }
+}
