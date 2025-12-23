@@ -28,7 +28,26 @@
 
 .filter {
   height: 50px;
-  border: 1px solid black;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  flex-direction: row;
+  font-size: 1.1rem;
+  align-items: flex-end; 
+}
+.sortBy{
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-right: 10px;
+}
+.filter > div{
+  margin-left: 20px;
+
+}
+.sortByColor{
+  border-bottom: 3px solid #2378ac;
+}
+.RemovesortByColor{
+  border-bottom: none;
 }
 
 .productDetailsListContainer {
@@ -45,8 +64,8 @@
   align-items: center;
 }
 
-.priceRangeNumber > span {
-  min-width: 40px;
+.priceRangeNumber  {
+ min-width: 35px
 }
 
 .rangeContainer {
@@ -55,7 +74,6 @@
   height: 30px;
 }
 
-/* FULL TRACK */
 .sliderTrack {
   position: absolute;
   top: 12px;
@@ -67,7 +85,6 @@
   z-index: 1;
 }
 
-/* ACTIVE RANGE */
 .sliderRange {
   position: absolute;
   top: 12px;
@@ -77,7 +94,6 @@
   z-index: 2;
 }
 
-/* RANGE INPUT */
 .thumb {
   position: absolute;
   top: 12px;
@@ -89,7 +105,6 @@
   z-index: 3;
 }
 
-/* THUMB */
 .thumb::-webkit-slider-thumb {
   pointer-events: all;
   -webkit-appearance: none;

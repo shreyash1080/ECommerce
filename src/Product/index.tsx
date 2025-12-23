@@ -8,6 +8,8 @@ import { useDebounce } from "../Utils/useDebounce";
 import CheckboxFilter from "../Components/Common/CheckboxFilter";
 const ProductDetailPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
+  const [sortBy, setSortBy] = useState(0);
+
   const [filters, setFilters] = useState<Record<string, string[]>>({});
   const [min, setMin] = useState(0);
   const [max, setMax] = useState(10000);
@@ -54,6 +56,13 @@ const ProductDetailPage: React.FC = () => {
       },
     });
   }, [category, currentPage, getProducts, debouncedMin, debouncedMax, filters]);
+
+  useEffect(() => {
+    setFilters((prev) => ({
+      ...prev,
+      ["sortBy"]: [sortBy.toString()],
+    }));
+  },[sortBy])
 
   const totalPages = data?.GetProductsWithFilterAsync?.data?.totalPages ?? 0;
   return (
@@ -144,7 +153,15 @@ const ProductDetailPage: React.FC = () => {
       </div>
 
       <div className={style.productDetailsList}>
-        <div className={style.filter}></div>
+        <div className={style.filter}>
+             <div className={style.sortBy}>Sort By</div>
+             <div className={sortBy === 1 ? style.sortByColor : style.RemovesortByColor}  onClick={ () => setSortBy(1)}>Relevance</div>
+             <div className={sortBy === 2 ? style.sortByColor : style.RemovesortByColor}  onClick={ () => setSortBy(2)}>Popularity</div>
+             <div className={sortBy === 3 ? style.sortByColor : style.RemovesortByColor}  onClick={ () => setSortBy(3)}>Price -- Low to High</div>
+             <div className={sortBy === 4 ? style.sortByColor : style.RemovesortByColor}  onClick={ () => setSortBy(4)}>Price -- High to Low</div>  
+             <div className={sortBy === 5 ? style.sortByColor : style.RemovesortByColor}  onClick={ () => setSortBy(5)}>Newest First</div>
+          </div>
+
         <div className={style.productDetailsListContainer}>
           {data &&
             data?.GetProductsWithFilterAsync?.data?.items.map(
