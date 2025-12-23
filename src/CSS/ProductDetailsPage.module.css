@@ -1,80 +1,120 @@
 .productDetailPage {
-    margin-top: 10px;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: 275px 1fr;
-    grid-template-rows: 1fr;  
-    height: 100vh;            
-    gap: 10px;
-    border: none;
+  margin-top: 10px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 275px 1fr;
+  grid-template-rows: 1fr;
+  height: 100vh;
+  gap: 10px;
+  border: none;
 }
-.productDetailPage > :first-child {
-    border-right: 0px solid #ccc; 
-    height: 100%; 
-}
-.productDetailPageFilter{
-    background-color: rgb(255, 255, 255);
-    padding: 10px;
-    border-right: 1px solid black;
-    height: 100%;
-}
-.productDetailsList
-{
-    background-color: rgb(255, 255, 255);
-    height: 100%;
 
+.productDetailPage > :first-child {
+  border-right: 0px solid #ccc;
+  height: 100%;
 }
-.filter{
-    height: 50px;
-    border: 1px solid black;
+
+.productDetailPageFilter {
+  background-color: rgb(255, 255, 255);
+  padding: 10px;
+  border-right: 1px solid black;
+  height: 100%;
 }
-.productDetailsListContainer{
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
+
+.productDetailsList {
+  background-color: rgb(255, 255, 255);
+  height: 100%;
+}
+
+.filter {
+  height: 50px;
+  border: 1px solid black;
+}
+
+.productDetailsListContainer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.priceRange {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.priceRangeNumber > span {
+  min-width: 40px;
 }
 
 .rangeContainer {
-    position: relative;
-    width: 150px;
-    height: 30px;
-    top: 10px;
-    margin-left: 4px;
-    margin-right: 4px;
-  }
-.priceRange{
-display: flex;
-flex-direction: row;
-align-items: center;
-
+  position: relative;
+  width: 150px;
+  height: 30px;
 }
-  
-  .thumb {
-    position: absolute;
-    width: 100%;
-    height: 6px;
-    pointer-events: none;
-    appearance: none;
-    -webkit-appearance: none;
-    background-color: #2378ac;
-    border-radius: 10px;
-  }
-  
-  
-  .thumb::-webkit-slider-thumb {
-    pointer-events: all;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 14px;
-    width: 14px;
-    background: #2378ac;
-    border-radius: 50%;
-    cursor: pointer;
-  }
-  
-  .thumb::-moz-range-thumb {
-    pointer-events: all;
-    height: 14px;
-    width: 14px;
-    background: #2378ac;
-    cursor: pointer;
-  }
+
+/* FULL TRACK */
+.sliderTrack {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background-color: #d7dcdf;
+  border-radius: 10px;
+  z-index: 1;
+}
+
+/* ACTIVE RANGE */
+.sliderRange {
+  position: absolute;
+  top: 12px;
+  height: 6px;
+  background-color: #2378ac;
+  border-radius: 10px;
+  z-index: 2;
+}
+
+/* RANGE INPUT */
+.thumb {
+  position: absolute;
+  top: 12px;
+  width: 100%;
+  height: 6px;
+  pointer-events: none;
+  background: none;
+  -webkit-appearance: none;
+  z-index: 3;
+}
+
+/* THUMB */
+.thumb::-webkit-slider-thumb {
+  pointer-events: all;
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  background: #fff;
+  border: 2px solid #2378ac;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.thumb::-moz-range-thumb {
+  pointer-events: all;
+  height: 14px;
+  width: 14px;
+  background: #fff;
+  border: 2px solid #2378ac;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.thumbLeft {
+  z-index: 4;
+}
+
+.thumbRight {
+  z-index: 5;
+}

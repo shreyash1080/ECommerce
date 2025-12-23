@@ -16,10 +16,9 @@ const Pagination: React.FC<PaginationProps> = ({
 
   useEffect(() => {
     const maxVisible = pageCount > 10 ? 10 : pageCount;
-    if (pages.length === 0) {
       const arr = Array.from({ length: maxVisible }, (_, index) => index + 1);
       setPages(arr);
-    }
+    
   }, [pageCount, pages.length]);
 
   useEffect(() => {
