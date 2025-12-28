@@ -1,7 +1,7 @@
 import Navbar from './Components/navbar';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
-
+import '../src/App.css'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ApolloProvider } from '@apollo/client';
 import { apolloClient } from './API/Client';
@@ -22,12 +22,10 @@ function App() {
   return (
     <ApolloProvider client={apolloClient}>
       <BrowserRouter>
-        <div className="App">
           <ToastContainer />
           <Routes>
             <Route path="*" element={<AuthWrapper />} />
           </Routes>
-        </div>
       </BrowserRouter>
     </ApolloProvider>
   );
@@ -67,20 +65,23 @@ function RouteWithNavBar() {
   const showNavBar = !['/login', '/signup'].includes(location.pathname);
 
   return (
-    <>
+    <div >
 
       {showNavBar && <Navbar />}
+      <div className='App'>
+
       <Routes>
         <Route element={<ProtectedRoutes />}>
-          <Route path='/' element={ <Dashboard />} />
+         <Route path='/' element={ <Dashboard />} />
           <Route path='/product/:category' element={<ProductDetailPage />} />
           <Route path='/viewProduct/:productId' element={<ViewProduct />} />
           <Route path='/Cart' element={<ViewCart />} />
           <Route path='/Checkout' element={ <CheckoutPage />} />
           <Route path='/Profile' element={<ProfileScreen />} />
+         
         </Route>
-      </Routes>
-    </>
+      </Routes></div>
+    </div>
   );
 }
 

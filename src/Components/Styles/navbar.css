@@ -1,26 +1,24 @@
-body {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-}
 
 .navbar {
   display: flex;
   align-items: center;
+  justify-content: center;
+  align-items: center;
   background-color: rgb(255, 255, 255);
   height: 66px;
   padding: 0 20px;
-  border-bottom: 1px solid #e0e0e0; /* Optional: adds a nice separator */
+  margin: 0 auto;
+  border-bottom: 1px solid #e0e0e0; 
 }
 
 .navbar-items {
   display: flex;
-  width: 100%; /* Ensure the list fills the navbar */
+  width: 1440px; 
   align-items: center;
   list-style: none;
   margin: 0;
   padding: 0;
-  gap: 30px; /* Consistent spacing between all items */
+  gap: 30px; 
 }
 
 .navbar-items li {
@@ -34,7 +32,7 @@ body {
   text-decoration: none;
   color: #000000;
   font-weight: 500;
-  display: flex; /* Helps align icons with text */
+  display: flex; 
   align-items: center;
   gap: 8px;
 }
@@ -118,9 +116,7 @@ body {
 }
 
 
-/* --- RESPONSIVE FIX --- */
-/* On tablets and mobile phones, hide the search bar. */
-@media (max-width: 992px) {
+ @media (max-width: 992px) {
   .search-item,.profile-item {
     display: none !important;
   }

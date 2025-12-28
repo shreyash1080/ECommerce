@@ -1,0 +1,12 @@
+
+  
+  body {
+    background-color: #f0f3f4;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  .App {
+    max-width: 1440px;
+    margin: 10px auto;
+    width: 100%;
+  }

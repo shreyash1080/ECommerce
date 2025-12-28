@@ -23,14 +23,11 @@ function GridFourItems({ displayLocation }: GridFourItemsProps) {
 
   if (error) {
     toast.error("Something went wrong");
-    // FIX 1: You must return a component, null, or false.
     return <div>Error loading offers.</div>;
   }
 
-  // Store the data in a cleaner variable
   const items = data?.GetEcomAdminPromotionalContentsAsync?.data;
 
-  // FIX 2: Check for null or empty data and return a message.
   if (!items || items.length === 0) {
     return <div>No special offers available at this time.</div>;
   }
@@ -43,10 +40,6 @@ function GridFourItems({ displayLocation }: GridFourItemsProps) {
     <div className={style.Container}>
       <span>Special Offers</span>
       <div className={style.GridContainer}>
-        {/*
-         * FIX 3: Dynamically map over the 'items' array.
-         * This handles any number of items (0, 1, 4, etc.) without crashing.
-        */}
         {items.map(item => (
           <div key={item?.id} className={style.subGrid} onClick={() => {handleOnProductClick(item?.category || "")}}>
             <img
