@@ -111,6 +111,11 @@ export enum ApplyPolicy {
   Validation = 'VALIDATION'
 }
 
+export type AttributeFilterInput = {
+  key: Scalars['String']['input'];
+  values: Array<Scalars['String']['input']>;
+};
+
 export type AvailableOffersInput = {
   /** The Product ID to fetch offers for */
   productId: Scalars['Int']['input'];
@@ -428,6 +433,17 @@ export type OrderStatusTypeModel = {
   orders: Array<OrderModel>;
 };
 
+export type PaginatedResultOfEcomProductModel = {
+  __typename?: 'PaginatedResultOfEcomProductModel';
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPreviousPage: Scalars['Boolean']['output'];
+  items: Array<EcomProductModel>;
+  pageNumber: Scalars['Int']['output'];
+  pageSize: Scalars['Int']['output'];
+  totalCount: Scalars['Int']['output'];
+  totalPages: Scalars['Int']['output'];
+};
+
 export type PaymentMethodTypeModel = {
   __typename?: 'PaymentMethodTypeModel';
   name: Scalars['String']['output'];
@@ -462,6 +478,14 @@ export type Product = {
   stock?: Maybe<Scalars['Int']['output']>;
   supplier?: Maybe<Scalars['String']['output']>;
   userId?: Maybe<Scalars['Int']['output']>;
+};
+
+export type ProductFilterInput = {
+  attributes?: InputMaybe<Array<AttributeFilterInput>>;
+  isAvailable?: InputMaybe<Scalars['Boolean']['input']>;
+  maxPrice?: InputMaybe<Scalars['Decimal']['input']>;
+  minPrice?: InputMaybe<Scalars['Decimal']['input']>;
+  searchQuery?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ProductImage = {
@@ -535,6 +559,7 @@ export type Query = {
   GetOrdersBySellerId: ServiceResponseOfIEnumerableOfOrderModel;
   GetOrdersForUser: ServiceResponseOfListOfOrderDetailsResponse;
   GetProductsAsync: Array<ProductModel>;
+  GetProductsWithFilterAsync: ServiceResponseOfPaginatedResultOfEcomProductModel;
   GetSearchProductAsync: ServiceResponseOfListOfSearchProductModel;
   GetUserAddressesAsync: ServiceResponseOfListOfAddressModel;
   GetUserLoginAsync: Scalars['String']['output'];
@@ -581,6 +606,13 @@ export type QueryGetOrdersForUserArgs = {
 
 export type QueryGetProductsAsyncArgs = {
   userId: Scalars['Int']['input'];
+};
+
+
+export type QueryGetProductsWithFilterAsyncArgs = {
+  filter: ProductFilterInput;
+  page: Scalars['Int']['input'];
+  pageSize: Scalars['Int']['input'];
 };
 
 
@@ -711,6 +743,13 @@ export type ServiceResponseOfListOfSearchProductModel = {
 export type ServiceResponseOfOrderModel = {
   __typename?: 'ServiceResponseOfOrderModel';
   data?: Maybe<OrderModel>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfPaginatedResultOfEcomProductModel = {
+  __typename?: 'ServiceResponseOfPaginatedResultOfEcomProductModel';
+  data?: Maybe<PaginatedResultOfEcomProductModel>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };
