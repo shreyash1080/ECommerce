@@ -1,13 +1,44 @@
-.dashboard {
+.mainContainer {
+  background-color: #eaeded; 
+  padding: 20px;
+  min-height: 100vh;
     display: flex;
-    flex-direction: row;
-    gap: 20px;
-  }
+  flex-wrap: wrap; 
+  gap: 20px; 
+  align-content: flex-start;
+}
 
+.loadingState, .errorState {
+  width: 100%;
+  text-align: center;
+  padding: 50px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.heroSection, .productSliderSection {
+  flex: 0 0 100%; 
+  width: 100%;
+  background-color: #fff;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.gridWrapper {
+  flex: 1;           
+  min-width: 300px;    
+  
+  background-color: #fff;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border-radius: 4px;
+}
 
 @media (max-width: 768px) {
-    .dashboard{
-      flex-direction: column;
-      overflow-x: hidden;
-    }
+  .gridWrapper {
+      flex: 0 0 100%;
   }
+  .productSliderSection{
+    
+  }
+}

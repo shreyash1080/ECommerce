@@ -5,9 +5,10 @@ import { useNavigate } from "react-router-dom";
 
 interface GridFourItemsProps {
   displayLocation: string;
+  title : string;
 }
 
-function GridFourItems({ displayLocation }: GridFourItemsProps) {
+function GridFourItems({ displayLocation,title }: GridFourItemsProps) {
   const navigate = useNavigate();
 
   const { data, loading, error } = useGetEcomAdminPromotionalContentsAsyncQuery({
@@ -38,7 +39,7 @@ function GridFourItems({ displayLocation }: GridFourItemsProps) {
 
   return (
     <div className={style.Container}>
-      <span>Special Offers</span>
+      <span>{title}</span>
       <div className={style.GridContainer}>
         {items.map(item => (
           <div key={item?.id} className={style.subGrid} onClick={() => {handleOnProductClick(item?.category || "")}}>
