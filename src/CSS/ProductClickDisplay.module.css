@@ -4,7 +4,7 @@ overflow: hidden; — Hides the text that goes beyond the element's boundary.
 
 text-overflow: ellipsis; — Adds the "..." to show that the text has been cut off. */
 .CartMain {
-    width: 240px;
+    width: 250px;
     border: 1px solid #e0e0e0;
     border-radius: 10px;
     overflow: hidden;
@@ -13,7 +13,7 @@ text-overflow: ellipsis; — Adds the "..." to show that the text has been cut o
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
     position: relative;
-    margin-left: 5px;
+    margin-left: 10px;
     margin-top: 20px;
   }
   

@@ -10,6 +10,7 @@ import AvailableOffers from "../Components/Offer/AvailableOffers";
 import {  AppDispatch } from "../ReduxStore/store";
 import { addToCart } from "../ReduxStore/cartSlice";
 import ProductReview from "../Components/Offer/ProductReview";
+import ProductAttributeDisplay from "../Components/ProductAttributeDisplay";
 
 const ViewProduct = () => {
   const { productId } = useParams<{ productId: string }>();
@@ -87,6 +88,8 @@ const ViewProduct = () => {
     );
     navigate("/Cart");
   };
+  const allAttributes = product?.productAttributes || [];
+  
 
   return (
     <div className={style.viewProduct}>
@@ -143,6 +146,9 @@ const ViewProduct = () => {
                 <span className={style.discount}>{discountText}% off</span>
               </div>
             </div>
+            <ProductAttributeDisplay 
+           attributes={product?.productAttributes} 
+        />
             {/* Available Offers Compnent */}
             <div className={style.availableOffers}>
               <AvailableOffers />

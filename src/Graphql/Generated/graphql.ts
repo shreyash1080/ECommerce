@@ -146,6 +146,19 @@ export type AvailableOffersModel = {
   startDate: Scalars['DateTime']['output'];
 };
 
+export type DashboardWidgetModel = {
+  __typename?: 'DashboardWidgetModel';
+  activeFrom?: Maybe<Scalars['DateTime']['output']>;
+  activeTo?: Maybe<Scalars['DateTime']['output']>;
+  categories: Scalars['String']['output'];
+  id: Scalars['Int']['output'];
+  isActive: Scalars['Boolean']['output'];
+  limit: Scalars['Int']['output'];
+  sortOrder: Scalars['Int']['output'];
+  title: Scalars['String']['output'];
+  widgetType: Scalars['String']['output'];
+};
+
 export type EcomAdminPromotionalContentModel = {
   __typename?: 'EcomAdminPromotionalContentModel';
   category: Scalars['String']['output'];
@@ -157,6 +170,7 @@ export type EcomAdminPromotionalContentModel = {
 };
 
 export type EcomProductInput = {
+  avgRating: Scalars['Decimal']['input'];
   /** Catogory Of image */
   category: Scalars['String']['input'];
   createdAt?: InputMaybe<Scalars['DateTime']['input']>;
@@ -166,7 +180,9 @@ export type EcomProductInput = {
   isAvailable: Scalars['Boolean']['input'];
   name: Scalars['String']['input'];
   price: Scalars['Decimal']['input'];
+  productAttributes?: InputMaybe<Array<ProductAttributeInput>>;
   productImages?: InputMaybe<Array<GetProductImageModelInput>>;
+  reviewCount: Scalars['Int']['input'];
   skuID: Scalars['String']['input'];
   stock: Scalars['Int']['input'];
   supplier: Scalars['String']['input'];
@@ -174,6 +190,7 @@ export type EcomProductInput = {
 
 export type EcomProductModel = {
   __typename?: 'EcomProductModel';
+  avgRating: Scalars['Decimal']['output'];
   category?: Maybe<Scalars['String']['output']>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   description?: Maybe<Scalars['String']['output']>;
@@ -182,7 +199,9 @@ export type EcomProductModel = {
   isAvailable: Scalars['Boolean']['output'];
   name: Scalars['String']['output'];
   price: Scalars['Decimal']['output'];
+  productAttributes?: Maybe<Array<ProductAttributesModel>>;
   productImages?: Maybe<Array<GetProductImageModel>>;
+  reviewCount: Scalars['Int']['output'];
   skuID: Scalars['String']['output'];
   stock: Scalars['Int']['output'];
   supplier: Scalars['String']['output'];
@@ -248,6 +267,7 @@ export type MutationAddAddressArgs = {
 
 
 export type MutationAddProductArgs = {
+  productAttributesModels: Array<ProductAttributeInput>;
   productModel: AddProductInput;
 };
 
@@ -480,6 +500,19 @@ export type Product = {
   userId?: Maybe<Scalars['Int']['output']>;
 };
 
+export type ProductAttributeInput = {
+  attributeName: Scalars['String']['input'];
+  attributeValue: Scalars['String']['input'];
+};
+
+export type ProductAttributesModel = {
+  __typename?: 'ProductAttributesModel';
+  attributeName: Scalars['String']['output'];
+  attributeValue: Scalars['String']['output'];
+  id: Scalars['Long']['output'];
+  productId: Scalars['Long']['output'];
+};
+
 export type ProductFilterInput = {
   attributes?: InputMaybe<Array<AttributeFilterInput>>;
   isAvailable?: InputMaybe<Scalars['Boolean']['input']>;
@@ -553,6 +586,7 @@ export type Query = {
   __typename?: 'Query';
   GetAdminDashUserLoginAsync: Scalars['String']['output'];
   GetAvailableOffers: ServiceResponseOfListOfAvailableOffersModel;
+  GetDashboardLayoutAsync: ServiceResponseOfListOfDashboardWidgetModel;
   GetEcomAdminPromotionalContentsAsync: ServiceResponseOfListOfEcomAdminPromotionalContentModel;
   GetEcomProductByIdAsync: ServiceResponseOfEcomProductModel;
   GetEcomProductsAsync: ServiceResponseOfListOfEcomProductModel;
@@ -708,6 +742,13 @@ export type ServiceResponseOfListOfAddressModel = {
 export type ServiceResponseOfListOfAvailableOffersModel = {
   __typename?: 'ServiceResponseOfListOfAvailableOffersModel';
   data?: Maybe<Array<Maybe<AvailableOffersModel>>>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type ServiceResponseOfListOfDashboardWidgetModel = {
+  __typename?: 'ServiceResponseOfListOfDashboardWidgetModel';
+  data?: Maybe<Array<Maybe<DashboardWidgetModel>>>;
   message: Scalars['String']['output'];
   success: Scalars['Boolean']['output'];
 };

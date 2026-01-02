@@ -159,6 +159,99 @@ background-color: rgb(219, 172, 42);
   padding: 10px;
   border: 1px solid #e0e0e0;
 }
+/* --- ATTRIBUTE SECTION CONTAINER --- */
+.attributeContainer {
+  margin: 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem; /* Space between rows */
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+/* Common Styles for Labels */
+.attrLabel {
+  font-size: 0.8rem;
+  color: #878787; /* Subtler grey */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* --- ROW 1: Visual & Config (Color, RAM, Storage) --- */
+.configRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem; /* Consistent spacing between groups */
+  align-items: flex-start;
+}
+
+.attrGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Color Swatch Design */
+.colorWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.colorSwatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #e0e0e0, 0 0 0 3px #fff, 0 0 0 4px #212121; /* Selection Ring Effect */
+  cursor: default;
+}
+
+.colorName {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #212121;
+}
+
+/* RAM/Storage Badge Design (The replacement for green boxes) */
+.specBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 70px;
+  padding: 0.6rem 1rem;
+  background-color: #fff;
+  border: 1px solid #212121; /* Sharp black border */
+  border-radius: 6px;
+  color: #212121;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.8); /* Subtle 3D effect */
+}
+
+/* --- ROW 2: Tech Highlights (Battery, Processor) --- */
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  background-color: #f8f9fa; /* Very light grey bg */
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.techItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.techValue {
+  font-size: 0.95rem;
+  color: #212121;
+  font-weight: 600;
+}
 @media (max-width: 768px) {
 
   .viewProduct {

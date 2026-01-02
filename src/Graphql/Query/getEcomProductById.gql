@@ -18,6 +18,11 @@ query GetEcomProductByIdAsync($productId:Int!)
                     imageData
                     mimeType
             }
+            productAttributes{
+              id
+              attributeName
+              attributeValue
+            }
     }
   }
 }

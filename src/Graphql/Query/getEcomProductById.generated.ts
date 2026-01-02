@@ -8,7 +8,7 @@ export type GetEcomProductByIdAsyncQueryVariables = Types.Exact<{
 }>;
 
 
-export type GetEcomProductByIdAsyncQuery = { __typename?: 'Query', GetEcomProductByIdAsync: { __typename?: 'ServiceResponseOfEcomProductModel', success: boolean, message: string, data?: { __typename?: 'EcomProductModel', id?: number | null, name: string, description?: string | null, price: any, discount?: any | null, category?: string | null, supplier: string, createdAt?: any | null, productImages?: Array<{ __typename?: 'GetProductImageModel', id?: number | null, imageData?: string | null, mimeType?: string | null }> | null } | null } };
+export type GetEcomProductByIdAsyncQuery = { __typename?: 'Query', GetEcomProductByIdAsync: { __typename?: 'ServiceResponseOfEcomProductModel', success: boolean, message: string, data?: { __typename?: 'EcomProductModel', id?: number | null, name: string, description?: string | null, price: any, discount?: any | null, category?: string | null, supplier: string, createdAt?: any | null, productImages?: Array<{ __typename?: 'GetProductImageModel', id?: number | null, imageData?: string | null, mimeType?: string | null }> | null, productAttributes?: Array<{ __typename?: 'ProductAttributesModel', id: any, attributeName: string, attributeValue: string }> | null } | null } };
 
 
 export const GetEcomProductByIdAsyncDocument = gql`
@@ -29,6 +29,11 @@ export const GetEcomProductByIdAsyncDocument = gql`
         id
         imageData
         mimeType
+      }
+      productAttributes {
+        id
+        attributeName
+        attributeValue
       }
     }
   }

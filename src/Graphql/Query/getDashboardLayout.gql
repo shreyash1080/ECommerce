@@ -1,0 +1,17 @@
+query GetDashboardLayout {
+  GetDashboardLayoutAsync {
+    success
+    message
+    data {
+      id
+      title
+      widgetType
+      categories
+      limit
+      sortOrder
+      isActive
+      activeFrom
+      activeTo
+    }
+  }
+}
